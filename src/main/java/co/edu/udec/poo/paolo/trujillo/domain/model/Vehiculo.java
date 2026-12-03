@@ -6,7 +6,6 @@ import java.util.List;
 public class Vehiculo {
     //Atributos:
     private Modelo modelo;
-    private Venta venta;
     private PuntoVenta puntoVenta;
     private String numeroBastidor;
     private String numeroPlaca;
@@ -16,6 +15,26 @@ public class Vehiculo {
     private String condicion; /*Nuevo o usado*/
     private String estado; /*Disponible, Vendido, Agotado, Encargado a tienda*/
     private String origen; /*Stock o encargado a tienda*/
-    List<Mantenimiento> mantenimientos = new ArrayList<>();
+    private List<Mantenimiento> mantenimientos = new ArrayList<>();
+
+    //Constructor:
+    public Vehiculo (Modelo modelo, PuntoVenta puntoVenta, String numeroBastidor, String numeroPlaca, String tipoVehiculo, String color, String condicion, String estado, String origen) {
+        this.modelo = modelo;
+        this.puntoVenta = puntoVenta;
+        this.numeroBastidor = numeroBastidor;
+        this.numeroPlaca = numeroPlaca;
+        this.tipoVehiculo = tipoVehiculo;
+        this.color = color;
+        this.condicion = condicion;
+        this.estado = estado;
+        this.origen = origen;
+        this.mantenimientos = new ArrayList<>(); //Un vehiculo tiene una coleccion de mantenimientos
+
+        if (modelo != null){ //Se obliga al vehiculo a pertenecer a un modelo
+            modelo.agregarVehiculo(this);
+        }
+    }
+
+
 
 }

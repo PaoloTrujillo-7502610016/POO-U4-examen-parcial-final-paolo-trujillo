@@ -48,11 +48,40 @@
 
         class Modelo {
             - nombre: String
+            - precio: double
+            - descuento: double
+            - potenciaFiscal: String
+            - cilindrada: int
+            - capacidadPasajeros: int
+            - capacidadCarga: double
+            - tamanio: String
+            - potenciaHP: int
+            - tipoTransmision: String
+            - eficienciaCombustible: String
+            - caracteristicasEntretenimiento: String
+            - tipoGarantia: String
             - marca: Marca
-            + Modelo(nombre: String, marca: Marca)
+            - vehiculos: List<Vehiculo>
+            + agregarVehiculo(vehiculo: Vehiculo): void
+        }
+
+        class Vehiculo {
+            - modelo: Modelo
+            - puntoVenta: PuntoVenta
+            - numeroBastidor: String
+            - numeroPlaca: String
+            - tipoVehiculo: String
+            - anioFabricacion: int
+            - color: String
+            - condicion: String
+            - estado: String
+            - origen: String
+            - mantenimientos: List<Mantenimiento>
         }
 
         Marca "1" -- "0..*" Modelo
+        Modelo "1" -- "0..*" Vehiculo
+        PuntoVenta "1" -- "0..*" Vehiculo
 
 
 @enduml

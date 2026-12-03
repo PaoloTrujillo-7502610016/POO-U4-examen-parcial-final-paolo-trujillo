@@ -1,5 +1,9 @@
 package co.edu.udec.poo.paolo.trujillo.domain.model;
 
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Modelo {
     //Atributos:
     private String nombre;
@@ -18,14 +22,42 @@ public class Modelo {
     private Marca marca; //Se relaciona a una marca de Marca
 
     //Constructo:
-    public Modelo(String nombre, Marca marca){
+    public Modelo(String nombre, double precio, double descuento,
+                  String potenciaFiscal, int cilindrada,
+                  int capacidadPasajeros, double capacidadCarga,
+                  String tamanio, int potenciaHP,
+                  String tipoTransmision, String eficienciaCombustible,
+                  String caracteristicasEntretenimiento, String tipoGarantia,
+                  Marca marca) {
         this.nombre = nombre;
+        this.precio = precio;
+        this.descuento = descuento;
+        this.potenciaFiscal = potenciaFiscal;
+        this.cilindrada = cilindrada;
+        this.capacidadPasajeros = capacidadPasajeros;
+        this.capacidadCarga = capacidadCarga;
+        this.tamanio = tamanio;
+        this.potenciaHP = potenciaHP;
+        this.tipoTransmision = tipoTransmision;
+        this.eficienciaCombustible = eficienciaCombustible;
+        this.caracteristicasEntretenimiento = caracteristicasEntretenimiento;
+        this.tipoGarantia = tipoGarantia;
         this.marca = marca;
 
         if(marca != null){
             marca.agregarModelo(this); //Se obliga a modelo de pertenecer a una marca.
         }
     }
+
+    //Metodos:
+    private List<Vehiculo> vehiculos = new ArrayList<>(); //un modelo tiene una coleccion de vehiculos
+    public void agregarVehiculo(Vehiculo vehiculo) {
+        if(vehiculo != null && vehiculos.contains(vehiculo)){
+            vehiculos.add(vehiculo); //Se agrega un vehiculo a la coleccion, que pertene al modelo
+        }
+    }
+
+
 
 
 

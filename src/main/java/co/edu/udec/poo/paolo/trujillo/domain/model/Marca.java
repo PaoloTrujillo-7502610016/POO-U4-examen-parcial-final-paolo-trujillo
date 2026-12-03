@@ -15,7 +15,7 @@ public class Marca {
 
     //Metodos:
     public void agregarModelo(Modelo modelo){ //Agrega un modelo a la coleccion modelos
-        if(modelo != null & !modelos.contains(modelo)){
+        if(modelo != null && !modelos.contains(modelo)){
             modelos.add(modelo); //Se agrega un modelo nuevo a la coleccion de modelos que pertenece a la Marca
         }
     }
