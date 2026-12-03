@@ -83,5 +83,24 @@
         Modelo "1" -- "0..*" Vehiculo
         PuntoVenta "1" -- "0..*" Vehiculo
 
+        class Equipamiento {
+            - nombre: String
+            - descripcion: String
+            - modelos: List<EquipamientoModelo>
+            - detallesVenta: List<DetalleVentaEquipamiento>
+            + agregarModelo(equipamientoModelo: EquipamientoModelo): void
+            + agregarDetalleVenta(detalle: DetalleVentaEquipamiento): void
+        }
+
+        class EquipamientoModelo {
+            - modelo: Modelo
+            - equipamiento: Equipamiento
+            - tipo: String
+            - precio: double
+        }
+
+        Modelo "1" -- "0..*" EquipamientoModelo
+        Equipamiento "1" -- "0..*" EquipamientoModelo
+
 
 @enduml

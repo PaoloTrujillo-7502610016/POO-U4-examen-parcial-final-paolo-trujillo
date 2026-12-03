@@ -18,12 +18,13 @@ public class Vehiculo {
     private List<Mantenimiento> mantenimientos = new ArrayList<>();
 
     //Constructor:
-    public Vehiculo (Modelo modelo, PuntoVenta puntoVenta, String numeroBastidor, String numeroPlaca, String tipoVehiculo, String color, String condicion, String estado, String origen) {
+    public Vehiculo (Modelo modelo, PuntoVenta puntoVenta, String numeroBastidor, String numeroPlaca, String tipoVehiculo, int anioFabricacion, String color, String condicion, String estado, String origen) {
         this.modelo = modelo;
         this.puntoVenta = puntoVenta;
         this.numeroBastidor = numeroBastidor;
         this.numeroPlaca = numeroPlaca;
         this.tipoVehiculo = tipoVehiculo;
+        this.anioFabricacion = anioFabricacion;
         this.color = color;
         this.condicion = condicion;
         this.estado = estado;

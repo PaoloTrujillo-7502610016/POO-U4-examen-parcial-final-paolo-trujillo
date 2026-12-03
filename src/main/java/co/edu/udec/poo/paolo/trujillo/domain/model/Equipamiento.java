@@ -7,9 +7,27 @@ public class Equipamiento {
     //Atributos:
     private String nombre;
     private String descripcion;
-    List<Modelo>  modelos = new ArrayList<>();
-    List<DetalleVenta>  detallesVenta = new ArrayList<>();
+    private List<EquipamientoModelo>  modelos = new ArrayList<>();
+    private List<DetalleVentaEquipamiento>  detallesVenta = new ArrayList<>();
 
+    //Constructor:
+    public Equipamiento(String nombre, String descripcion){
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+    }
+
+    //Metodos:
+    public void agregarModelo(EquipamientoModelo equipamientoModelo){
+        if (equipamientoModelo != null && !modelos.contains(equipamientoModelo)){//Un equipamiento tiene una coleccion de modelos
+            modelos.add(equipamientoModelo); //Se agrega un equipamiento a una coleccion de modelos
+        }
+    }
+
+    public void agregarDetalleVenta(DetalleVentaEquipamiento detalle){
+        if (detalle != null && !detallesVenta.contains(detalle)){ //Un equipamiento tiene una coleccion de detalles de venta de equipamiento
+            detallesVenta.add(detalle);//Se agrega el detalle de venta de un equipamiento
+        }
+    }
 
 
 }

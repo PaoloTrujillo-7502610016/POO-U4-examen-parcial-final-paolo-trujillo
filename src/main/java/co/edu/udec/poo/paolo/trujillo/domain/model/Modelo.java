@@ -47,13 +47,21 @@ public class Modelo {
         if(marca != null){
             marca.agregarModelo(this); //Se obliga a modelo de pertenecer a una marca.
         }
+
     }
 
     //Metodos:
     private List<Vehiculo> vehiculos = new ArrayList<>(); //un modelo tiene una coleccion de vehiculos
     public void agregarVehiculo(Vehiculo vehiculo) {
-        if(vehiculo != null && vehiculos.contains(vehiculo)){
+        if(vehiculo != null && !vehiculos.contains(vehiculo)){
             vehiculos.add(vehiculo); //Se agrega un vehiculo a la coleccion, que pertene al modelo
+        }
+    }
+
+    private List<EquipamientoModelo> equipamientos = new ArrayList<>();
+    public void agregarEquipamientoModelo(EquipamientoModelo equipamientoModelo) {
+        if (equipamientoModelo != null && !equipamientos.contains(equipamientoModelo)) {
+            equipamientos.add(equipamientoModelo);
         }
     }
 
