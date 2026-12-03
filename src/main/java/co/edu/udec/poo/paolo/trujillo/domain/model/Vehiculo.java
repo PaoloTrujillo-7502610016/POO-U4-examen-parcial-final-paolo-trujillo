@@ -45,7 +45,9 @@ public class Vehiculo {
 
     //Metodos:
     public void agregarDetalleVenta(DetalleVenta detalle){ //Metodo para agregar detalle de venta de un vehiculo
-        if (detalle != null && !detallesVenta.contains(detalle)){
+        if (detalle != null
+                && detalle.getVehiculo() == this
+                && detallesVenta.isEmpty()){ //Metodo isEmpty limita el vehiculo a un solo detalle de venta
             detallesVenta.add(detalle);
         }
     }

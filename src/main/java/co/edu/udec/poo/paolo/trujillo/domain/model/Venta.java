@@ -52,7 +52,9 @@ public class Venta {
 
     //Metodos
     public void agregarDetalleVenta(DetalleVenta detalle){
-        if(detalle !=null && !detallesVenta.contains(detalle)){
+        if(detalle !=null
+                && detalle.getVenta() == this
+                && !detallesVenta.contains(detalle)){
             detallesVenta.add(detalle);
         }
     }

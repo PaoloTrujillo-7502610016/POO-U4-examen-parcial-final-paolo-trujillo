@@ -31,7 +31,7 @@ public abstract class PuntoVenta {
     }
     public void agregarVehiculo(Vehiculo vehiculo) {
         if(vehiculo != null
-                && vehiculo.getPuntoVenta() != null
+                && vehiculo.getPuntoVenta() == this
                 && !vehiculos.contains(vehiculo)){ //Evita duplicados de vehiculo
             vehiculos.add(vehiculo);
         }

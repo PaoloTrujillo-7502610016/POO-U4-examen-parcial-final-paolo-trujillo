@@ -29,4 +29,13 @@ public class DetalleVenta {
     public double calcularSubtotal(){
         return precioVenta - descuentoAplicado;
     }
+
+    //getter
+    public Venta getVenta() {
+        return venta;
+    }
+    public Vehiculo getVehiculo() {
+        return vehiculo;
+    }
+
 }
