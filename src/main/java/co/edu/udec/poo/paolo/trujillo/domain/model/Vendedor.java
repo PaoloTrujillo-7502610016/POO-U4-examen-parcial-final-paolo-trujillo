@@ -5,8 +5,8 @@ import java.util.List;
 
 public class Vendedor extends Persona {
     //Atributos:
-    private PuntoVenta puntoVenta;
-    private List<Venta> ventas = new ArrayList<Venta>();
+    private PuntoVenta puntoVenta; //Un vendedor pertenece a un punto de venta
+    private List<Venta> ventas = new ArrayList<Venta>(); //Un vendedor tiene una coleccion de ventas
 
     //Constructor:
     public Vendedor(String nombres, String apellidos, String NIF, String email, String telefono, String direccion, PuntoVenta puntoVenta) {
@@ -23,6 +23,11 @@ public class Vendedor extends Persona {
         if(venta != null && !ventas.contains(venta)){
             ventas.add(venta);
         }
+    }
+
+    //getter
+    public PuntoVenta getPuntoVenta() {
+        return puntoVenta;
     }
 
 

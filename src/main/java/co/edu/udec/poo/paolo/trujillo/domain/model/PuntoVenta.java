@@ -35,7 +35,9 @@ public abstract class PuntoVenta {
         }
     }
     public void agregarVendedor(Vendedor vendedor) {
-        if(vendedor != null && !vendedores.contains(vendedor)){
+        if(vendedor != null
+                && vendedor.getPuntoVenta() == this //Comprueba que el vendedor si pertenezca a ese punto de venta
+                && vendedores.contains(vendedor)){
             vendedores.add(vendedor);
         }
     }
