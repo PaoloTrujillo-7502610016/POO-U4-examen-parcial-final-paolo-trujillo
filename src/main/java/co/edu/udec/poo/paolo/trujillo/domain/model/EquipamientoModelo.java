@@ -22,6 +22,14 @@ public class EquipamientoModelo { //Esta clase conecta Equipamiento con Modelo
         }
     }
 
+    //getter
+    public Equipamiento getEquipamiento() {
+        return equipamiento;
+    }
+    public Modelo getModelo() {
+        return modelo;
+    }
+
 
 
 

@@ -18,7 +18,9 @@ public class Equipamiento {
 
     //Metodos:
     public void agregarModelo(EquipamientoModelo equipamientoModelo){
-        if (equipamientoModelo != null && !modelos.contains(equipamientoModelo)){//Un equipamiento tiene una coleccion de modelos
+        if (equipamientoModelo != null
+                && equipamientoModelo.getEquipamiento() == this
+                && !modelos.contains(equipamientoModelo)){//Un equipamiento tiene una coleccion de modelos
             modelos.add(equipamientoModelo); //Se agrega un equipamiento a una coleccion de modelos
         }
     }

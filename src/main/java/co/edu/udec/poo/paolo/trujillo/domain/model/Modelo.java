@@ -62,7 +62,9 @@ public class Modelo {
 
     private List<EquipamientoModelo> equipamientos = new ArrayList<>();
     public void agregarEquipamientoModelo(EquipamientoModelo equipamientoModelo) {
-        if (equipamientoModelo != null && !equipamientos.contains(equipamientoModelo)) {
+        if (equipamientoModelo != null
+                && equipamientoModelo.getModelo() == this
+                && !equipamientos.contains(equipamientoModelo)) {
             equipamientos.add(equipamientoModelo);
         }
     }
