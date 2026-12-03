@@ -16,6 +16,7 @@ public class Vehiculo {
     private String estado; /*Disponible, Vendido, Agotado, Encargado a tienda*/
     private String origen; /*Stock o encargado a tienda*/
     private List<Mantenimiento> mantenimientos = new ArrayList<>();
+    private List<DetalleVenta> detallesVenta = new ArrayList<>();
 
     //Constructor:
     public Vehiculo (Modelo modelo, PuntoVenta puntoVenta, String numeroBastidor, String numeroPlaca, String tipoVehiculo, int anioFabricacion, String color, String condicion, String estado, String origen) {
@@ -34,7 +35,24 @@ public class Vehiculo {
         if (modelo != null){ //Se obliga al vehiculo a pertenecer a un modelo
             modelo.agregarVehiculo(this);
         }
+
+
     }
+
+    //Metodos:
+    public void agregarDetalleVenta(DetalleVenta detalle){ //Metodo para agregar detalle de venta de un vehiculo
+        if (detalle != null && !detallesVenta.contains(detalle)){
+            detallesVenta.add(detalle);
+        }
+    }
+
+    public void agregarMantenimiento(Mantenimiento mantenimiento){//Metodo para agregar un mantenimiento a un vehiculo
+        if (mantenimiento != null && !mantenimientos.contains(mantenimiento)){
+            mantenimientos.add(mantenimiento);
+        }
+    }
+
+
 
 
 

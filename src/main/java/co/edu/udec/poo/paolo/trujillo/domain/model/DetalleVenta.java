@@ -20,6 +20,9 @@ public class DetalleVenta {
         if(venta != null){
             venta.agregarDetalleVenta(this);
         }
+        if (vehiculo != null) { //Vehiculo accede a detalle de venta  de DetalleVenta
+            vehiculo.agregarDetalleVenta(this);
+        }
     }
 
     //Metodos:

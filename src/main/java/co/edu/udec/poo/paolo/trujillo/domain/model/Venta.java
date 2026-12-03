@@ -18,8 +18,25 @@ public class Venta {
     private Cliente cliente;
     private Vendedor vendedor;
     private PuntoVenta puntoVenta;
-    List<DetalleVenta>  detallesVenta = new ArrayList<>();
-    List<DetalleVentaEquipamiento>  detallesEquipamiento = new ArrayList<>();
+    private List<DetalleVenta>  detallesVenta = new ArrayList<>();
+    private List<DetalleVentaEquipamiento>  detallesEquipamiento = new ArrayList<>();
+
+    //Constructor:
+    public Venta(LocalDate fechaVenta, String horaVenta, String medioPago, String modalidadPago, String motivoFinanciamiento, String metodoContactoInicial, String fuenteReferencia, String motivoCompra, String calificacionSatisfaccion,Cliente cliente, Vendedor vendedor, PuntoVenta puntoVenta) {
+        this.fechaVenta = fechaVenta;
+        this.horaVenta = horaVenta;
+        this.medioPago = medioPago;
+        this.modalidadPago = modalidadPago;
+        this.motivoFinanciamiento = motivoFinanciamiento;
+        this.metodoContactoInicial = metodoContactoInicial;
+        this.fuenteReferencia = fuenteReferencia;
+        this.motivoCompra = motivoCompra;
+        this.calificacionSatisfaccion = calificacionSatisfaccion;
+        this.cliente = cliente;
+        this.vendedor = vendedor;
+        this.puntoVenta = puntoVenta;
+
+    }
 
     //Metodos
     public void agregarDetalleVenta(DetalleVenta detalle){
