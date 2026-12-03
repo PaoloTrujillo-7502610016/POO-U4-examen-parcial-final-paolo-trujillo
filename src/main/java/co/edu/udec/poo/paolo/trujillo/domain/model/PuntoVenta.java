@@ -1,5 +1,8 @@
 package co.edu.udec.poo.paolo.trujillo.domain.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public abstract class PuntoVenta {
     //Atributos:
     private String nombre;
@@ -7,6 +10,9 @@ public abstract class PuntoVenta {
     private String direccion;
     private String ciudad;
     private String departamento;
+    private List<Venta> ventas = new ArrayList<>();
+    private List<Vehiculo> vehiculos = new ArrayList<>();
+    private List<Vendedor> vendedores = new ArrayList<>();
 
     //Constructor:
     public PuntoVenta(String nombre, String NIF, String direccion, String ciudad, String departamento) {
@@ -19,7 +25,19 @@ public abstract class PuntoVenta {
 
     //Metodos
     public void agregarVenta(Venta venta) {
-
+        if(venta != null && !ventas.contains(venta)){
+            ventas.add(venta);
+        }
+    }
+    public void agregarVehiculo(Vehiculo vehiculo) {
+        if(vehiculo != null && !vehiculos.contains(vehiculo)){
+            vehiculos.add(vehiculo);
+        }
+    }
+    public void agregarVendedor(Vendedor vendedor) {
+        if(vendedor != null && !vendedores.contains(vendedor)){
+            vendedores.add(vendedor);
+        }
     }
 
 

@@ -13,6 +13,10 @@ public class Vendedor extends Persona {
         super(nombres, apellidos, NIF, email, telefono, direccion);
         this.puntoVenta = puntoVenta;
 
+        if (puntoVenta != null) { //Se obliga al vendedor a pertenecer a un punto de venta
+            puntoVenta.agregarVendedor(this);
+        }
+
     }
 
     public void agregarVenta(Venta venta) {

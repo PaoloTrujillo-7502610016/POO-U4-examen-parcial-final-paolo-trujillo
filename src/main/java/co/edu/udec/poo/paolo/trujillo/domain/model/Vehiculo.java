@@ -36,6 +36,10 @@ public class Vehiculo {
             modelo.agregarVehiculo(this);
         }
 
+        if (puntoVenta != null){ //Se obliga al vehiculo a pertenecer a un punto de venta
+            puntoVenta.agregarVehiculo(this);
+        }
+
 
     }
 

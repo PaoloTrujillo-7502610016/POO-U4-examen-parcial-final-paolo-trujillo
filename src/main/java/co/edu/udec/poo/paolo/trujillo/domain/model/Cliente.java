@@ -6,7 +6,7 @@ import java.util.List;
 public class Cliente extends Persona {
     //Atributos propios de Cliente:
     private String tipoCliente;
-    private List<Venta> Ventas = new ArrayList<>();
+    private List<Venta> ventas = new ArrayList<>();
 
     //Constructor:
     public Cliente(String nombres, String apellidos, String NIF, String email, String telefono, String direccion, String tipoCliente) {
@@ -17,8 +17,8 @@ public class Cliente extends Persona {
 
     //Metodos
     public void agregarVenta(Venta venta){
-        if(venta !=null && !Ventas.contains(venta)){
-            Ventas.add(venta);
+        if(venta !=null && !ventas.contains(venta)){
+            ventas.add(venta);
         }
     }
 
