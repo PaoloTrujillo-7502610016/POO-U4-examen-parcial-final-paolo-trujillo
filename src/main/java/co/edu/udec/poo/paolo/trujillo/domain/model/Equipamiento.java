@@ -24,7 +24,9 @@ public class Equipamiento {
     }
 
     public void agregarDetalleVenta(DetalleVentaEquipamiento detalle){
-        if (detalle != null && !detallesVenta.contains(detalle)){ //Un equipamiento tiene una coleccion de detalles de venta de equipamiento
+        if (detalle != null
+                && detalle.getEquipamiento() == this
+                && !detallesVenta.contains(detalle)){ //Un equipamiento tiene una coleccion de detalles de venta de equipamiento
             detallesVenta.add(detalle);//Se agrega el detalle de venta de un equipamiento
         }
     }

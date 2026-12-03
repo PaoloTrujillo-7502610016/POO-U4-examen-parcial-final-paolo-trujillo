@@ -28,5 +28,13 @@ public class DetalleVentaEquipamiento {
         return cantidad * precioUnitario;
     }
 
+    //getter
+    public Equipamiento getEquipamiento() {
+        return equipamiento;
+    }
+    public Venta getVenta() {
+        return venta;
+    }
+
 
 }

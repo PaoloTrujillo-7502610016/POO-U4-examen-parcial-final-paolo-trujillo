@@ -59,7 +59,9 @@ public class Venta {
         }
     }
     public void agregarDetalleEquipamiento(DetalleVentaEquipamiento detalle){
-        if(detalle !=null && !detallesEquipamiento.contains(detalle)){
+        if(detalle !=null
+                && detalle.getVenta() == this
+                && !detallesEquipamiento.contains(detalle)){
             detallesEquipamiento.add(detalle);
         }
     }
