@@ -29,15 +29,30 @@
         }
 
         class Concesionario {
-            - puntoVenta
+
         }
 
         class ServicioOficial {
-            - puntoVenta
+
         }
 
         PuntoVenta <|-- Concesionario
         PuntoVenta <|-- ServicioOficial
+
+        class Marca {
+            - nombre: String
+            - modelos: List<Modelo>
+            + Marca(nombre: String)
+            + agregarModelo(modelo: Modelo): void
+        }
+
+        class Modelo {
+            - nombre: String
+            - marca: Marca
+            + Modelo(nombre: String, marca: Marca)
+        }
+
+        Marca "1" -- "0..*" Modelo
 
 
 @enduml

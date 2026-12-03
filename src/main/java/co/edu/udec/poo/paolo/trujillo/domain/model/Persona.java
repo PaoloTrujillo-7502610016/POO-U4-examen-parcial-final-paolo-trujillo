@@ -10,7 +10,7 @@ public abstract class Persona {
     private String direccion;
 
     //Constructor:
-    public Persona(String nombre, String apellido, String NIF, String email, String telefono, String direccion) {
+    public Persona(String nombres, String apellidos, String NIF, String email, String telefono, String direccion) {
         this.nombres = nombres;
         this.apellidos = apellidos;
         this.NIF = NIF;

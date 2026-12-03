@@ -15,7 +15,22 @@ public class Modelo {
     private String eficienciaCombustible;
     private String caracteristicasEntretenimiento;
     private String tipoGarantia;
-    private Marca marca;
+    private Marca marca; //Se relaciona a una marca de Marca
+
+    //Constructo:
+    public Modelo(String nombre, Marca marca){
+        this.nombre = nombre;
+        this.marca = marca;
+
+        if(marca != null){
+            marca.agregarModelo(this); //Se obliga a modelo de pertenecer a una marca.
+        }
+    }
+
+
+
+
+
 
 }
 
