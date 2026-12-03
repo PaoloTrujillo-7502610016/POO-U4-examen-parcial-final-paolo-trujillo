@@ -1,0 +1,43 @@
+@startuml
+        abstract class Persona {
+            - nombres
+            - apellidos
+            - NIF
+            - direccion
+            - telefono
+            - email
+        }
+
+        class Cliente {
+            - tipoCliente
+        }
+
+        class Vendedor {
+            - puntoVenta
+        }
+
+        Persona <|-- Cliente
+        Persona <|-- Vendedor
+
+
+        abstract class PuntoVenta {
+            - nombre
+            - NIF
+            - direccion
+            - ciudad
+            - departamento
+        }
+
+        class Concesionario {
+            - puntoVenta
+        }
+
+        class ServicioOficial {
+            - puntoVenta
+        }
+
+        PuntoVenta <|-- Concesionario
+        PuntoVenta <|-- ServicioOficial
+
+
+@enduml

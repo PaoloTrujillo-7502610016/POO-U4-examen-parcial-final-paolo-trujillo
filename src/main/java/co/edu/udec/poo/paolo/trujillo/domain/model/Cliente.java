@@ -5,8 +5,8 @@ public class Cliente extends Persona {
     private String tipoCliente;
 
     //Constructor:
-    public Cliente(String nombre, String apellido, String NIF, String email, String telefono, String direccion, String tipoCliente) {
-        super(nombre, apellido, NIF, email, telefono, direccion);
+    public Cliente(String nombres, String apellidos, String NIF, String email, String telefono, String direccion, String tipoCliente) {
+        super(nombres, apellidos, NIF, email, telefono, direccion);
         this.tipoCliente = tipoCliente;
     }
 

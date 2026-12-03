@@ -5,8 +5,8 @@ public class Vendedor extends Persona {
     private PuntoVenta puntoVenta;
 
     //Constructor:
-    public Vendedor(String nombre, String apellido, String NIF, String email, String telefono, String direccion) {
-        super(nombre, apellido, NIF, email, telefono, direccion);
+    public Vendedor(String nombres, String apellidos, String NIF, String email, String telefono, String direccion) {
+        super(nombres, apellidos, NIF, email, telefono, direccion);
         this.puntoVenta = puntoVenta;
 
     }
