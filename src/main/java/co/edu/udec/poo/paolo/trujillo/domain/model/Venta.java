@@ -80,5 +80,16 @@ public class Venta {
 
     }
 
+    //getters
+    public Cliente getCliente() {
+        return cliente;
+    }
+    public Vendedor getVendedor() {
+        return vendedor;
+    }
+    public PuntoVenta getPuntoVenta() {
+        return puntoVenta;
+    }
+
 
 }

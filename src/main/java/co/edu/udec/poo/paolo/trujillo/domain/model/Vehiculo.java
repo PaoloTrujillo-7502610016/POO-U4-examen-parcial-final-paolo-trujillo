@@ -30,7 +30,6 @@ public class Vehiculo {
         this.condicion = condicion;
         this.estado = estado;
         this.origen = origen;
-        this.mantenimientos = new ArrayList<>(); //Un vehiculo tiene una coleccion de mantenimientos
 
         if (modelo != null){ //Se obliga al vehiculo a pertenecer a un modelo
             modelo.agregarVehiculo(this);
@@ -53,7 +52,9 @@ public class Vehiculo {
     }
 
     public void agregarMantenimiento(Mantenimiento mantenimiento){//Metodo para agregar un mantenimiento a un vehiculo
-        if (mantenimiento != null && !mantenimientos.contains(mantenimiento)){
+        if (mantenimiento != null
+                && mantenimiento.getVehiculo() == this
+                && !mantenimientos.contains(mantenimiento)){
             mantenimientos.add(mantenimiento);
         }
     }

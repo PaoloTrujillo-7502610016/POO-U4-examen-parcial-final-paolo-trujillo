@@ -20,7 +20,9 @@ public class Vendedor extends Persona {
     }
 
     public void agregarVenta(Venta venta) {
-        if(venta != null && !ventas.contains(venta)){
+        if(venta != null
+                && venta.getVendedor() == this
+                && !ventas.contains(venta)){
             ventas.add(venta);
         }
     }

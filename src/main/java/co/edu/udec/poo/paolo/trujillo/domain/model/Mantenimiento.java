@@ -21,5 +21,10 @@ public class Mantenimiento {
       }
     }
 
+    //getter
+    public Vehiculo getVehiculo() {
+        return vehiculo;
+    }
+
 
 }
