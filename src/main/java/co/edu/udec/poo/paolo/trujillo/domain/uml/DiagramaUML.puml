@@ -103,4 +103,119 @@
         Equipamiento "1" -- "0..*" EquipamientoModelo
 
 
+        class Cliente {
+            - ventas: List<Venta>
+            + agregarVenta(venta: Venta): void
+        }
+
+        class Vendedor {
+            - ventas: List<Venta>
+            + agregarVenta(venta: Venta): void
+        }
+
+        abstract class PuntoVenta {
+            - ventas: List<Venta>
+            - vehiculos: List<Vehiculo>
+            - vendedores: List<Vendedor>
+            + agregarVenta(venta: Venta): void
+            + agregarVehiculo(vehiculo: Vehiculo): void
+            + agregarVendedor(vendedor: Vendedor): void
+        }
+
+        class Concesionario {
+            - serviciosOficiales: List<ServicioOficial>
+            - marcas: List<Marca>
+            + agregarServicioOficial(servicio: ServicioOficial): void
+            + agregarMarca(marca: Marca): void
+        }
+
+        class ServicioOficial {
+            - concesionario: Concesionario
+        }
+
+        class Marca {
+            - concesionarios: List<Concesionario>
+            + agregarConcesionario(concesionario: Concesionario): void
+        }
+
+        class Modelo {
+            - equipamientos: List<EquipamientoModelo>
+            + agregarEquipamientoModelo(equipamientoModelo: EquipamientoModelo): void
+        }
+
+        class Vehiculo {
+            - detallesVenta: List<DetalleVenta>
+            + agregarDetalleVenta(detalle: DetalleVenta): void
+            + agregarMantenimiento(mantenimiento: Mantenimiento): void
+        }
+
+        class Venta {
+            - fechaVenta: LocalDate
+            - horaVenta: String
+            - medioPago: String
+            - modalidadPago: String
+            - motivoFinanciamiento: String
+            - metodoContactoInicial: String
+            - fuenteReferencia: String
+            - motivoCompra: String
+            - calificacionSatisfaccion: String
+            - cliente: Cliente
+            - vendedor: Vendedor
+            - puntoVenta: PuntoVenta
+            - detallesVenta: List<DetalleVenta>
+            - detallesEquipamiento: List<DetalleVentaEquipamiento>
+
+            + agregarDetalleVenta(detalle: DetalleVenta): void
+            + agregarDetalleEquipamiento(detalle: DetalleVentaEquipamiento): void
+            + calcularTotal(): double
+            + validarDetalles(): boolean
+        }
+
+        class DetalleVenta {
+            - precioVenta: double
+            - descuentoAplicado: double
+            - fechaEntrega: LocalDate
+            - venta: Venta
+            - vehiculo: Vehiculo
+
+            + DetalleVenta(precioVenta: double, descuentoAplicado: double, fechaEntrega: LocalDate, venta: Venta, vehiculo: Vehiculo)
+            + calcularSubtotal(): double
+        }
+
+        class DetalleVentaEquipamiento {
+            - cantidad: int
+            - precioUnitario: double
+            - venta: Venta
+            - equipamiento: Equipamiento
+
+            + DetalleVentaEquipamiento(cantidad: int, precioUnitario: double, venta: Venta, equipamiento: Equipamiento)
+            + calcularSubtotal(): double
+        }
+
+        class Mantenimiento {
+            - fechaMantenimiento: LocalDate
+            - descripcion: String
+            - tipoMantenimiento: String
+            - vehiculo: Vehiculo
+
+            + Mantenimiento(fechaMantenimiento: LocalDate, descripcion: String, tipoMantenimiento: String, vehiculo: Vehiculo)
+        }
+
+        Concesionario "1" -- "0..*" ServicioOficial
+        Concesionario "0..*" -- "0..*" Marca
+
+        PuntoVenta "1" -- "0..*" Vendedor
+
+        Cliente "1" -- "0..*" Venta
+        Vendedor "1" -- "0..*" Venta
+        PuntoVenta "1" -- "0..*" Venta
+
+        Venta "1" -- "0..*" DetalleVenta
+        Vehiculo "0..1" -- "1" DetalleVenta
+
+        Venta "1" -- "0..*" DetalleVentaEquipamiento
+        Equipamiento "1" -- "0..*" DetalleVentaEquipamiento
+
+        Vehiculo "1" -- "0..*" Mantenimiento
+
 @enduml
