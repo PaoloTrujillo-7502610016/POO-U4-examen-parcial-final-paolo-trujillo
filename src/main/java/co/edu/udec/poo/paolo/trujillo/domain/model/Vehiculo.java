@@ -56,6 +56,15 @@ public class Vehiculo {
         }
     }
 
+    //getter
+    public Modelo getModelo() {
+        return modelo;
+    }
+
+    public PuntoVenta getPuntoVenta() {
+        return puntoVenta;
+    }
+
 
 
 

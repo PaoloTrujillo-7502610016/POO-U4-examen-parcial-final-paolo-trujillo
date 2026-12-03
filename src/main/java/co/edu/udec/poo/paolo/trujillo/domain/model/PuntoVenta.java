@@ -30,14 +30,16 @@ public abstract class PuntoVenta {
         }
     }
     public void agregarVehiculo(Vehiculo vehiculo) {
-        if(vehiculo != null && !vehiculos.contains(vehiculo)){
+        if(vehiculo != null
+                && vehiculo.getPuntoVenta() != null
+                && !vehiculos.contains(vehiculo)){ //Evita duplicados de vehiculo
             vehiculos.add(vehiculo);
         }
     }
     public void agregarVendedor(Vendedor vendedor) {
         if(vendedor != null
                 && vendedor.getPuntoVenta() == this //Comprueba que el vendedor si pertenezca a ese punto de venta
-                && vendedores.contains(vendedor)){
+                && !vendedores.contains(vendedor)){
             vendedores.add(vendedor);
         }
     }
