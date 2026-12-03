@@ -18,10 +18,20 @@ public class Venta {
     private Cliente cliente;
     private Vendedor vendedor;
     private PuntoVenta puntoVenta;
-    List<Vehiculo>  vehiculos = new ArrayList<>();
-    List<Equipamiento>  equipamientos = new ArrayList<>();
+    List<DetalleVenta>  detallesVenta = new ArrayList<>();
+    List<DetalleVentaEquipamiento>  detallesEquipamiento = new ArrayList<>();
 
-
+    //Metodos
+    public void agregarDetalleVenta(DetalleVenta detalle){
+        if(detalle !=null && !detallesVenta.contains(detalle)){
+            detallesVenta.add(detalle);
+        }
+    }
+    public void agregarDetalleEquipamiento(DetalleVentaEquipamiento detalle){
+        if(detalle !=null && !detallesEquipamiento.contains(detalle)){
+            detallesEquipamiento.add(detalle);
+        }
+    }
 
 
 }

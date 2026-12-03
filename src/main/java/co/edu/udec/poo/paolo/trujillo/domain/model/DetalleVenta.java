@@ -7,11 +7,23 @@ public class DetalleVenta {
     private double precioVenta;
     private double descuentoAplicado;
     private LocalDate fechaEntrega;
+    private Venta venta;
+    private Vehiculo vehiculo;
 
+    public DetalleVenta(double precioVenta, double descuentoAplicado, LocalDate fechaEntrega, Venta venta, Vehiculo vehiculo) {
+        this.precioVenta = precioVenta;
+        this.descuentoAplicado = descuentoAplicado;
+        this.fechaEntrega = fechaEntrega;
+        this.venta = venta;
+        this.vehiculo = vehiculo;
+
+        if(venta != null){
+            venta.agregarDetalleVenta(this);
+        }
+    }
 
     //Metodos:
-    public void calcularSubtotal(){
-        double subtotal = precioVenta - descuentoAplicado;
-        return;
+    public double calcularSubtotal(){
+        return precioVenta - descuentoAplicado;
     }
 }
