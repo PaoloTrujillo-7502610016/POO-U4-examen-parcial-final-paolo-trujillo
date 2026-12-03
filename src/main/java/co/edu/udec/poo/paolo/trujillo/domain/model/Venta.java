@@ -80,6 +80,10 @@ public class Venta {
 
     }
 
+    public boolean validarDetalles(){
+        return !detallesVenta.isEmpty() || !detallesEquipamiento.isEmpty();
+    }
+
     //getters
     public Cliente getCliente() {
         return cliente;
