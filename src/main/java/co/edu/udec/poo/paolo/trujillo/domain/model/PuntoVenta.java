@@ -17,5 +17,10 @@ public abstract class PuntoVenta {
         this.departamento = departamento;
     }
 
+    //Metodos
+    public void agregarVenta(Venta venta) {
+
+    }
+
 
 }

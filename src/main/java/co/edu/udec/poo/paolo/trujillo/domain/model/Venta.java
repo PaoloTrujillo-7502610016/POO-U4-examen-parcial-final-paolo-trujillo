@@ -36,6 +36,18 @@ public class Venta {
         this.vendedor = vendedor;
         this.puntoVenta = puntoVenta;
 
+        if (cliente != null) { //Una venta queda asociada a un cliente
+            cliente.agregarVenta(this);
+        }
+
+        if (vendedor != null) { //Una venta queda asociada a un vendedor
+            vendedor.agregarVenta(this);
+        }
+
+        if (puntoVenta != null) { //Una venta queda asociada a un punto de venta
+            puntoVenta.agregarVenta(this);
+        }
+
     }
 
     //Metodos
@@ -48,6 +60,20 @@ public class Venta {
         if(detalle !=null && !detallesEquipamiento.contains(detalle)){
             detallesEquipamiento.add(detalle);
         }
+    }
+
+    public double calcularTotal(){
+        double total = 0; //Se inicializa con un valor de 0
+
+        for (DetalleVentaEquipamiento detalle : detallesEquipamiento) {
+            total = total + detalle.calcularSubtotal();
+        }
+
+        for (DetalleVenta detalle : detallesVenta) {
+            total = total + detalle.calcularSubtotal();
+        }
+        return total;
+
     }
 
 
