@@ -78,9 +78,14 @@ public class Modelo {
     public String getNombre() {
         return nombre;
     }
-
     public Marca getMarca() {
         return marca;
+    }
+    public double getPrecio() {
+        return precio;
+    }
+    public double getDescuento() {
+        return descuento;
     }
 
 

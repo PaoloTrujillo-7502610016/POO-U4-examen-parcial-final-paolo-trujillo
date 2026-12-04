@@ -47,11 +47,15 @@ public class MenuPrincipal {
                     break;
 
                 case 3:
-                    System.out.println("Se ha seleccionado Gestion de Clientes.");
+                    MenuClientes menuClientes =
+                            new MenuClientes(entrada, concesionario);
+                    menuClientes.menuClientes();
                     break;
 
                 case 4:
-                    System.out.println("Se ha seleccionado Gestion de Ventas.");
+                    MenuVentas menuVentas =
+                            new MenuVentas(entrada, concesionario);
+                    menuVentas.menuVentas();
                     break;
                 case 0:
                     System.out.println("Saliendo del programa.");
