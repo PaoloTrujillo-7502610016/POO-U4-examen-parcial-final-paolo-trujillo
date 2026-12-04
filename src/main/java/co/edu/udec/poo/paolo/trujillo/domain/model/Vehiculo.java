@@ -59,6 +59,10 @@ public class Vehiculo {
         }
     }
 
+    public void cambiarEstado(String nuevoEstado){
+        this.estado = nuevoEstado;
+    }
+
     //getter
     public Modelo getModelo() {
         return modelo;

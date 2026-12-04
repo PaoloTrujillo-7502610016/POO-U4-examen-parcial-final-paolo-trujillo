@@ -26,6 +26,7 @@ public class MenuVehiculos {
             System.out.println("1. Agregar Vehiculo");
             System.out.println("2. Consultar Vehiculos");
             System.out.println("3. Buscar vehiculo por numero de bastidor:");
+            System.out.println("4. Cambiar estado de un vehiculo");
             System.out.println("0. Volver a menu principal");
             System.out.print("Selecciones una opcion del menu:");
             opcion = entrada.nextInt();
@@ -42,6 +43,9 @@ public class MenuVehiculos {
                 case 3:
                     buscarVehiculoPorBastidor();
                     break;
+                case 4:
+                    cambiarEstadoVehiculo();
+                    break;
                 case 0:
                     System.out.println("Volviendo al menu principal.");
                     break;
@@ -57,6 +61,11 @@ public class MenuVehiculos {
         System.out.println("\n* Agregar Vehiculo:\n");
         System.out.println("Numero de bastidor:");
         String numeroBastidor = entrada.nextLine();
+        if (concesionario.buscarVehiculoPorBastidor(numeroBastidor) != null) {
+            /*Validacion para evitar crear bastidores duplicados*/
+            System.out.println("Ya existe un vehículo con ese número de bastidor.");
+            return;
+        }
         System.out.println("Numero de Placa:");
         String numeroPlaca = entrada.nextLine();
         System.out.println("Tipo de Vehiculo:");
@@ -110,7 +119,8 @@ public class MenuVehiculos {
     }
 
     private void buscarVehiculoPorBastidor(){
-        System.out.println("\n* Buscar vehiculo por numero de bastidor:");
+        System.out.println("\n* Buscar vehiculo por numero de bastidor *");
+        System.out.println("\nIngrese el numero de bastidor:");
         String bastidorIngresado = entrada.nextLine();
 
         Vehiculo vehiculo = concesionario.buscarVehiculoPorBastidor(bastidorIngresado);
@@ -127,5 +137,32 @@ public class MenuVehiculos {
         System.out.println("Año: " + vehiculo.getAnioFabricacion());
         System.out.println("Color: " + vehiculo.getColor());
         System.out.println("Estado: " + vehiculo.getEstado());
+    }
+
+    private void cambiarEstadoVehiculo(){
+        System.out.println("\n* Cambiar estado de un vehiculo *");
+        System.out.println("\nIngrese el numero de bastidor:");
+        String bastidorIngresado = entrada.nextLine();
+
+        Vehiculo vehiculo = concesionario.buscarVehiculoPorBastidor(bastidorIngresado);
+        System.out.println("\nResultado de la busqueda:");
+        if(vehiculo == null){
+            System.out.println("\nNo se encontro el vehiculo consultado");
+            return;
+        }
+        System.out.println("\nEstado actual del vehiculo: "+vehiculo.getEstado());
+        System.out.println("Estados disponibles: Disponible, Vendido, Agotado, Encargado a tienda");
+        System.out.print("Ingrese el nuevo estado: ");
+        String nuevoEstado = entrada.nextLine().trim();
+
+        if (!nuevoEstado.equalsIgnoreCase("Disponible")
+                && !nuevoEstado.equalsIgnoreCase("Vendido")
+                && !nuevoEstado.equalsIgnoreCase("Agotado")
+                && !nuevoEstado.equalsIgnoreCase("Encargado a tienda")) {
+            System.out.println("Estado no valido. No se realizaron cambios.");
+            return;
+        }
+        vehiculo.cambiarEstado(nuevoEstado);
+        System.out.println("El estado del vehiculo se actualizo correctamente.");
     }
 }
