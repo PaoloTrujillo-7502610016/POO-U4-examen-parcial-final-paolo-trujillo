@@ -2,6 +2,8 @@ package co.edu.udec.poo.paolo.trujillo.ui;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Cliente;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Vendedor;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Venta;
+
 import java.util.Scanner;
 
 public class MenuClientes {
@@ -53,7 +55,21 @@ public class MenuClientes {
     }
 
     private void consultarClientes() {
-        System.out.println("\n* Vendedores registrados: ");
+        System.out.println("\n* Clientes registrados en ventas:");
+
+        if (concesionario.getVentas().isEmpty()) {
+            System.out.println("No hay clientes registrados mediante ventas.");
+            return;
+        }
+
+        for (Venta venta : concesionario.getVentas()) {
+            Cliente cliente = venta.getCliente();
+            System.out.println("\nCliente: "+ cliente.getNombres() +" " +cliente.getApellidos());
+            System.out.println("NIF: " + cliente.getNIF());
+            System.out.println("Tipo: " + cliente.getTipoCliente());
+            System.out.println("Email: " + cliente.getEmail());
+            System.out.println("Teléfono: " + cliente.getTelefono());
+        }
 
     }
 

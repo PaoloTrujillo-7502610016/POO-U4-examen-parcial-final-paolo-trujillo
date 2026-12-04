@@ -24,5 +24,13 @@ public class Cliente extends Persona {
         }
     }
 
+    //getter
+    public String getTipoCliente() {
+        return tipoCliente;
+    }
+    public List<Venta> getVentas() {
+        return ventas;
+    }
+
 
 }
