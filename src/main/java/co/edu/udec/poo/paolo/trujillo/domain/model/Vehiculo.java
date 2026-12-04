@@ -68,8 +68,37 @@ public class Vehiculo {
         return puntoVenta;
     }
 
+    public String getNumeroBastidor() {
+        return numeroBastidor;
+    }
 
+    public String getNumeroPlaca() {
+        return numeroPlaca;
+    }
 
+    public String getTipoVehiculo() {
+        return tipoVehiculo;
+    }
+
+    public int getAnioFabricacion() {
+        return anioFabricacion;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public String getCondicion() {
+        return condicion;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public String getOrigen() {
+        return origen;
+    }
 
 
 }

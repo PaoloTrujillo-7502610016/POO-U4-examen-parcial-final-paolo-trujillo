@@ -46,5 +46,9 @@ public abstract class PuntoVenta {
         }
     }
 
+    public List<Vehiculo> getVehiculos() {
+        return vehiculos;
+    }
+
 
 }
