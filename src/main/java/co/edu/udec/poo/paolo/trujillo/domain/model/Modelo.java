@@ -90,7 +90,38 @@ public class Modelo {
     public List<EquipamientoModelo> getEquipamientos() {
         return equipamientos;
     }
-
-
+    public List<Vehiculo> getVehiculos() {
+        return vehiculos;
+    }
+    public String getTipoGarantia() {
+        return tipoGarantia;
+    }
+    public String getCaracteristicasEntretenimiento() {
+        return caracteristicasEntretenimiento;
+    }
+    public String getEficienciaCombustible() {
+        return eficienciaCombustible;
+    }
+    public String getTipoTransmision() {
+        return tipoTransmision;
+    }
+    public int getPotenciaHP() {
+        return potenciaHP;
+    }
+    public String getTamanio() {
+        return tamanio;
+    }
+    public double getCapacidadCarga() {
+        return capacidadCarga;
+    }
+    public int getCapacidadPasajeros() {
+        return capacidadPasajeros;
+    }
+    public int getCilindrada() {
+        return cilindrada;
+    }
+    public String getPotenciaFiscal() {
+        return potenciaFiscal;
+    }
 }
 

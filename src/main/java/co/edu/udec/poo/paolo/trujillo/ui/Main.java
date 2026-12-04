@@ -24,7 +24,10 @@ public class Main {
 
         //Instancia de Marca:
         Marca marca = new Marca("Toyota");
-        //Agregacion de 1 marca al concesionario
+        concesionario.agregarMarca(marca);
+        marca = new Marca("Ford");
+        concesionario.agregarMarca(marca);
+        marca = new Marca("Volkswagen");
         concesionario.agregarMarca(marca);
 
         //Instancia de Modelo:

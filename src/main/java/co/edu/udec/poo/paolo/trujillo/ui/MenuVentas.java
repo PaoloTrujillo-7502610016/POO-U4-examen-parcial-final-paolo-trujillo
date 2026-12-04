@@ -292,8 +292,17 @@ public class MenuVentas {
             System.out.println("Fecha: " + venta.getFechaVenta());
 
             for (DetalleVenta detalle : venta.getDetallesVenta()) {
+                Vehiculo vehiculo = detalle.getVehiculo();
                 System.out.println("Vehículo vendido: "
-                        + detalle.getVehiculo().getNumeroBastidor());
+                        + vehiculo.getModelo().getMarca().getNombre()
+                        + " " + vehiculo.getModelo().getNombre());
+                System.out.println("Bastidor: " + vehiculo.getNumeroBastidor());
+                System.out.println("Precio: $" + detalle.getPrecioVenta());
+                System.out.println("Descuento aplicado: "
+                        + detalle.getDescuentoAplicado() + "%");
+                System.out.println("Subtotal del vehículo: $"
+                        + detalle.calcularSubtotal());
+                System.out.println("Fecha de entrega: " + detalle.getFechaEntrega());
             }
             for (DetalleVentaEquipamiento detalle : venta.getDetallesEquipamiento()) {
                 System.out.println("Equipamiento: "

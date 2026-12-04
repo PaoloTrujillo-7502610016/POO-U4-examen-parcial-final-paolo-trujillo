@@ -1,6 +1,7 @@
 package co.edu.udec.poo.paolo.trujillo.ui;
 
 import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Marca;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Vehiculo;
 
@@ -10,12 +11,10 @@ public class MenuVehiculos {
 
     private Scanner entrada;
     private Concesionario concesionario;
-    private Modelo modelo;
 
-    public MenuVehiculos(Scanner entrada, Concesionario concesionario, Modelo modelo) {
+    public MenuVehiculos(Scanner entrada, Concesionario concesionario) {
         this.entrada =  entrada;
         this.concesionario = concesionario;
-        this.modelo = modelo;
     }
 
     public void menuVehiculo(){
@@ -61,8 +60,56 @@ public class MenuVehiculos {
 
     }
 
+    private Modelo seleccionarModelo() {
+        if (concesionario.getMarcas().isEmpty()) {
+            System.out.println("No hay marcas registradas en el concesionario.");
+            return null;
+        }
+
+        System.out.println("\nSeleccione la marca:");
+        for (int i = 0; i < concesionario.getMarcas().size(); i++) {
+            System.out.println((i + 1) + ". "
+                    + concesionario.getMarcas().get(i).getNombre());
+        }
+
+        int opcionMarca = entrada.nextInt();
+        entrada.nextLine();
+
+        if (opcionMarca < 1 || opcionMarca > concesionario.getMarcas().size()) {
+            System.out.println("Opción de marca no válida.");
+            return null;
+        }
+
+        Marca marca = concesionario.getMarcas().get(opcionMarca - 1);
+
+        if (marca.getModelos().isEmpty()) {
+            System.out.println("La marca seleccionada no tiene modelos registrados.");
+            return null;
+        }
+
+        System.out.println("\nSeleccione el modelo:");
+        for (int i = 0; i < marca.getModelos().size(); i++) {
+            System.out.println((i + 1) + ". "
+                    + marca.getModelos().get(i).getNombre());
+        }
+
+        int opcionModelo = entrada.nextInt();
+        entrada.nextLine();
+
+        if (opcionModelo < 1 || opcionModelo > marca.getModelos().size()) {
+            System.out.println("Opción de modelo no válida.");
+            return null;
+        }
+
+        return marca.getModelos().get(opcionModelo - 1);
+    }
+
     public void agregarVehiculo(){
-        System.out.println("\n* Agregar Vehiculo:\n");
+        System.out.println("\n* Agregar Vehiculo:");
+        Modelo modeloSeleccionado = seleccionarModelo();
+        if (modeloSeleccionado == null) {
+            return;
+        }
         System.out.println("Numero de bastidor:");
         String numeroBastidor = entrada.nextLine();
         if (concesionario.buscarVehiculoPorBastidor(numeroBastidor) != null) {
@@ -87,7 +134,7 @@ public class MenuVehiculos {
         String origen = entrada.nextLine();
 
         new Vehiculo(
-                modelo,
+                modeloSeleccionado,
                 concesionario,
                 numeroBastidor,
                 numeroPlaca,
@@ -100,6 +147,8 @@ public class MenuVehiculos {
         );
         System.out.println("\nEl vehiculo se ha registrado correctamente.\n");
     }
+
+
 
     public void consultarVehiculos(){
         System.out.println("\n* Consulta de vehiculos registrados:\n");

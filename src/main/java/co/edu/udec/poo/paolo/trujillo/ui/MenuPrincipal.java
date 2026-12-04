@@ -37,7 +37,7 @@ public class MenuPrincipal {
 
             switch (opcion) {
                 case 1:
-                    MenuVehiculos menuVehiculos = new MenuVehiculos(entrada, concesionario, modelo);
+                    MenuVehiculos menuVehiculos = new MenuVehiculos(entrada, concesionario);
                     menuVehiculos.menuVehiculo();
                     break;
 

@@ -33,6 +33,12 @@ public class Marca {
     public String getNombre() {
         return nombre;
     }
+    public List<Modelo> getModelos() {
+        return modelos;
+    }
+    public List<Concesionario> getConcesionarios() {
+        return concesionarios;
+    }
 
 
 

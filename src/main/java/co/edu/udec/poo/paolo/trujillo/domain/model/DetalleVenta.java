@@ -38,6 +38,13 @@ public class DetalleVenta {
     public Vehiculo getVehiculo() {
         return vehiculo;
     }
-
-
+    public LocalDate getFechaEntrega() {
+        return fechaEntrega;
+    }
+    public double getDescuentoAplicado() {
+        return descuentoAplicado;
+    }
+    public double getPrecioVenta() {
+        return precioVenta;
+    }
 }
