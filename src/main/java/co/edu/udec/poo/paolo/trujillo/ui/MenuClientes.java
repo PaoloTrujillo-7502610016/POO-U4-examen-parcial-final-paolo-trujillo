@@ -1,9 +1,8 @@
 package co.edu.udec.poo.paolo.trujillo.ui;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Cliente;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
-import co.edu.udec.poo.paolo.trujillo.domain.model.Vendedor;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Venta;
-
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class MenuClientes {
@@ -21,8 +20,7 @@ public class MenuClientes {
 
         do {
             System.out.println("\n**** Gestion de Clientes ****");
-            System.out.println("1. Registrar cliente");
-            System.out.println("2. Consultar clientes");
+            System.out.println("1. Consultar clientes");
             System.out.println("0. Volver al menu principal");
             System.out.print("Seleccione una opcion: ");
 
@@ -31,9 +29,6 @@ public class MenuClientes {
 
             switch (opcion) {
                 case 1:
-                    registrarCliente();
-                    break;
-                case 2:
                     consultarClientes();
                     break;
                 case 0:
@@ -46,14 +41,6 @@ public class MenuClientes {
         } while (opcion != 0);
     }
 
-    private void registrarCliente() {
-        System.out.println("\n* Registrar cliente: ");
-        System.out.print("Nombres: ");
-        String nombres = entrada.nextLine();
-        System.out.print("Apellidos: ");
-        String apellidos = entrada.nextLine();
-    }
-
     private void consultarClientes() {
         System.out.println("\n* Clientes registrados en ventas:");
 
@@ -62,13 +49,26 @@ public class MenuClientes {
             return;
         }
 
+        ArrayList<String> nifsConsultados = new ArrayList<>();
+
         for (Venta venta : concesionario.getVentas()) {
             Cliente cliente = venta.getCliente();
-            System.out.println("\nCliente: "+ cliente.getNombres() +" " +cliente.getApellidos());
-            System.out.println("NIF: " + cliente.getNIF());
-            System.out.println("Tipo: " + cliente.getTipoCliente());
-            System.out.println("Email: " + cliente.getEmail());
-            System.out.println("Teléfono: " + cliente.getTelefono());
+            boolean clienteExiste = false;
+            for (String nif : nifsConsultados) {
+                if (nif.equalsIgnoreCase(cliente.getNIF())) {
+                    clienteExiste = true;
+                    break;
+                }
+            }
+            if (!clienteExiste){
+                nifsConsultados.add(cliente.getNIF());
+                System.out.println("\nCliente: "+ cliente.getNombres() +" " +cliente.getApellidos());
+                System.out.println("NIF: " + cliente.getNIF());
+                System.out.println("Tipo: " + cliente.getTipoCliente());
+                System.out.println("Email: " + cliente.getEmail());
+                System.out.println("Teléfono: " + cliente.getTelefono());
+            }
+            /*El programa recorre los NIF de clientes registrados, si encuentra el mismo entonces lo omite, sino, lo agrega a la lista y muestra sus datos*/
         }
 
     }
