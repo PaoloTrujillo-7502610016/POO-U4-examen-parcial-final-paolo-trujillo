@@ -25,6 +25,7 @@ public class MenuVehiculos {
             System.out.println("\n**** Gestion de Vehiculos ***\n");
             System.out.println("1. Agregar Vehiculo");
             System.out.println("2. Consultar Vehiculos");
+            System.out.println("3. Buscar vehiculo por numero de bastidor:");
             System.out.println("0. Volver a menu principal");
             System.out.print("Selecciones una opcion del menu:");
             opcion = entrada.nextInt();
@@ -38,7 +39,9 @@ public class MenuVehiculos {
                 case 2:
                     consultarVehiculos();
                     break;
-
+                case 3:
+                    buscarVehiculoPorBastidor();
+                    break;
                 case 0:
                     System.out.println("Volviendo al menu principal.");
                     break;
@@ -104,5 +107,25 @@ public class MenuVehiculos {
             System.out.println("Estado del vehiculo: " + vehiculo.getEstado());
         }
 
+    }
+
+    private void buscarVehiculoPorBastidor(){
+        System.out.println("\n* Buscar vehiculo por numero de bastidor:");
+        String bastidorIngresado = entrada.nextLine();
+
+        Vehiculo vehiculo = concesionario.buscarVehiculoPorBastidor(bastidorIngresado);
+        System.out.println("\nResultado de la busqueda:");
+        if(vehiculo == null){
+            System.out.println("\nNo se encontro el vehiculo consultado");
+            return;
+        }
+        System.out.println("\nDatos del vehiculo:");
+        System.out.println("Numero de bastidor: " + vehiculo.getNumeroBastidor());
+        System.out.println("Marca: " + vehiculo.getModelo().getMarca().getNombre());
+        System.out.println("Modelo: " + vehiculo.getModelo().getNombre());
+        System.out.println("Tipo: " + vehiculo.getTipoVehiculo());
+        System.out.println("Año: " + vehiculo.getAnioFabricacion());
+        System.out.println("Color: " + vehiculo.getColor());
+        System.out.println("Estado: " + vehiculo.getEstado());
     }
 }

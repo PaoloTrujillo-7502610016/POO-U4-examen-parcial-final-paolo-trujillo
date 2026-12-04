@@ -50,5 +50,14 @@ public abstract class PuntoVenta {
         return vehiculos;
     }
 
+    public Vehiculo buscarVehiculoPorBastidor(String numeroBastidor) {
+        for (Vehiculo vehiculo : vehiculos) {/*para un objeto de la coleccion de vehiculos*/
+            if (vehiculo.getNumeroBastidor().equalsIgnoreCase(numeroBastidor)) {/*comparacacion de valor del parametro ingresado con el atributo*/
+                return vehiculo;/*devuelve el vehiculo consultado*/
+            }
+        }
+        return null;
+    }
+
 
 }
