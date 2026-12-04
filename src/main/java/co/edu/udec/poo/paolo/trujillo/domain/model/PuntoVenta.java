@@ -65,5 +65,9 @@ public abstract class PuntoVenta {
         return null;
     }
 
+    public List<Vendedor> getVendedores() {
+        return vendedores;
+    }
+
 
 }

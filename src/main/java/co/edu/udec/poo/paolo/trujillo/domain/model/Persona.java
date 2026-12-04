@@ -19,4 +19,24 @@ public abstract class Persona {
         this.direccion = direccion;
     }
 
+    //getter
+    public String getDireccion() {
+        return direccion;
+    }
+    public String getTelefono() {
+        return telefono;
+    }
+    public String getEmail() {
+        return email;
+    }
+    public String getNIF() {
+        return NIF;
+    }
+    public String getApellidos() {
+        return apellidos;
+    }
+    public String getNombres() {
+        return nombres;
+    }
+
 }
