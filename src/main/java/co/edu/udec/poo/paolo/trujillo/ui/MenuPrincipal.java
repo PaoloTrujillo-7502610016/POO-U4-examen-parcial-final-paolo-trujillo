@@ -1,7 +1,51 @@
 package co.edu.udec.poo.paolo.trujillo.ui;
 
+import java.util.Scanner;
+
 public class MenuPrincipal {
 
+    private Scanner entrada = new Scanner(System.in);
 
+    public void mostrarMenu(){
+
+        int opcion;
+
+        do {
+            System.out.println("\n**** SISTEMA DE CONCESIONARIO ***\n");
+            System.out.println("1. Gestionar Vehiculos");
+            System.out.println("2. Gestionar Vendedores");
+            System.out.println("3. Gestionar Clientes");
+            System.out.println("4. Registrar Venta");
+            System.out.println("0. Salir del programa");
+            System.out.print("Selecciones una opcion del menu:");
+            opcion = entrada.nextInt();
+            entrada.nextLine();
+
+            switch (opcion) {
+                case 1:
+                    System.out.println("Se ha seleccionado Gestion de Vehuculos.");
+                    break;
+
+                case 2:
+                    System.out.println("Se ha seleccionado Gestion de Vendedores.");
+                    break;
+
+                case 3:
+                    System.out.println("Se ha seleccionado Gestion de Clientes.");
+                    break;
+
+                case 4:
+                    System.out.println("Se ha seleccionado Gestion de Ventas.");
+                    break;
+                case 0:
+                    System.out.println("Saliendo del programa.");
+                    break;
+                default:
+                    System.out.println("\n!!Opcion no valida, intente de nuevo...");
+            }
+
+        }while(opcion!=0);
+
+    }
 
 }
