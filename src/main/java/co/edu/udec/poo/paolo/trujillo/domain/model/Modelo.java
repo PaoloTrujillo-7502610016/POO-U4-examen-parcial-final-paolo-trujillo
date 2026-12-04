@@ -54,7 +54,7 @@ public class Modelo {
     private List<Vehiculo> vehiculos = new ArrayList<>(); //un modelo tiene una coleccion de vehiculos
     public void agregarVehiculo(Vehiculo vehiculo) {
         if(vehiculo != null
-                && vehiculo.getModelo() != null //verifica que sea el mismo objeto modelo
+                && vehiculo.getModelo() == this //verifica que sea el mismo objeto modelo
                 && !vehiculos.contains(vehiculo)){ //evita registrar el mismo vehiculo mas de una vez
             vehiculos.add(vehiculo); //Se agrega un vehiculo a la coleccion, que pertene al modelo
         }
