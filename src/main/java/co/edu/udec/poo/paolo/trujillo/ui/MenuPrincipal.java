@@ -23,7 +23,8 @@ public class MenuPrincipal {
 
             switch (opcion) {
                 case 1:
-                    System.out.println("Se ha seleccionado Gestion de Vehuculos.");
+                    MenuVehiculos menuVehiculos = new MenuVehiculos();
+                    menuVehiculos.menuVehiculo();
                     break;
 
                 case 2:
