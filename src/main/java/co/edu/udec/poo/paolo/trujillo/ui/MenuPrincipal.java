@@ -1,13 +1,21 @@
 package co.edu.udec.poo.paolo.trujillo.ui;
 
+import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Marca;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
+
 import java.util.Scanner;
 
 public class MenuPrincipal {
 
     private Scanner entrada;
+    private Concesionario concesionario;
+    private Modelo modelo;
 
-    public MenuPrincipal(Scanner entrada) {
+    public MenuPrincipal(Scanner entrada, Concesionario concesionario, Modelo modelo) {
         this.entrada = entrada;
+        this.concesionario = concesionario;
+        this.modelo = modelo;
     }
 
     public void mostrarMenu(){
@@ -27,7 +35,7 @@ public class MenuPrincipal {
 
             switch (opcion) {
                 case 1:
-                    MenuVehiculos menuVehiculos = new MenuVehiculos(entrada);
+                    MenuVehiculos menuVehiculos = new MenuVehiculos(entrada, concesionario, modelo);
                     menuVehiculos.menuVehiculo();
                     break;
 

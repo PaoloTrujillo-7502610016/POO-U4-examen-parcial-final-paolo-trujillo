@@ -1,17 +1,24 @@
 package co.edu.udec.poo.paolo.trujillo.ui;
 
+import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Vehiculo;
+
 import java.util.Scanner;
 
 public class MenuVehiculos {
 
     private Scanner entrada;
+    private Concesionario concesionario;
+    private Modelo modelo;
 
-    public MenuVehiculos(Scanner entrada){
+    public MenuVehiculos(Scanner entrada, Concesionario concesionario, Modelo modelo) {
         this.entrada =  entrada;
+        this.concesionario = concesionario;
+        this.modelo = modelo;
     }
 
     public void menuVehiculo(){
-
         int opcion;
 
         do {
@@ -25,11 +32,11 @@ public class MenuVehiculos {
 
             switch (opcion) {
                 case 1:
-                    System.out.println("Se ha seleccionado agragar Vehiculos.");
+                    agregarVehiculo();
                     break;
 
                 case 2:
-                    System.out.println("Se ha seleccionado consultar vehiculos.");
+                    consultarVehiculos();
                     break;
 
                 case 0:
@@ -40,6 +47,62 @@ public class MenuVehiculos {
             }
 
         }while(opcion!=0);
+
+    }
+
+    public void agregarVehiculo(){
+        System.out.println("\n* Agregar Vehiculo:\n");
+        System.out.println("Numero de bastidor:");
+        String numeroBastidor = entrada.nextLine();
+        System.out.println("Numero de Placa:");
+        String numeroPlaca = entrada.nextLine();
+        System.out.println("Tipo de Vehiculo:");
+        String tipoVehiculo = entrada.nextLine();
+        System.out.println("Año de fabricacion:");
+        Integer anioFabricacion = entrada.nextInt();
+        entrada.nextLine();
+        System.out.println("Color:");
+        String color = entrada.nextLine();
+        System.out.println("Condicion del vehiculo (nuevo o usado):");
+        String condicion = entrada.nextLine();
+        System.out.println("Estado del vehiculo (Disponible, Vendido, Agotado, Encargado a tienda):");
+        String estado = entrada.nextLine();
+        System.out.println("Origen del vehiculo (Stock o encargado a tienda):");
+        String origen = entrada.nextLine();
+
+        new Vehiculo(
+                modelo,
+                concesionario,
+                numeroBastidor,
+                numeroPlaca,
+                tipoVehiculo,
+                anioFabricacion,
+                color,
+                condicion,
+                estado,
+                origen
+        );
+        System.out.println("\nEl vehiculo se ha registrado correctamente.\n");
+    }
+
+    public void consultarVehiculos(){
+        System.out.println("\n* Consulta de vehiculos registrados:\n");
+
+        if(concesionario.getVehiculos().isEmpty()){
+            /*Se valida que la coleccion de vehiculos en Convesionario no esté vacia*/
+            System.out.println("No hay vehiculos registrados.");
+            return;
+        }
+
+        for (Vehiculo vehiculo : concesionario.getVehiculos()){
+            System.out.println("\nNumero de bastidor: " + vehiculo.getNumeroBastidor());
+            System.out.println("Marca: " + vehiculo.getModelo().getMarca().getNombre());
+            System.out.println("Modelo: " + vehiculo.getModelo().getNombre());
+            System.out.println("Tipo de Vehiculo: " + vehiculo.getTipoVehiculo());
+            System.out.println("Año de fabricacion: " + vehiculo.getAnioFabricacion());
+            System.out.println("Color: " + vehiculo.getColor());
+            System.out.println("Estado del vehiculo: " + vehiculo.getEstado());
+        }
 
     }
 }
