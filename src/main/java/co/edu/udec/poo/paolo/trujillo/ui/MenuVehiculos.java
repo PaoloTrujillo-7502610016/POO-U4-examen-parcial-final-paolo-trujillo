@@ -62,11 +62,25 @@ public class MenuVehiculos {
 
     private Modelo seleccionarModelo() {
         if (concesionario.getMarcas().isEmpty()) {
-            System.out.println("No hay marcas registradas en el concesionario.");
-            return null;
+            System.out.println("No hay marcas registradas.");
+            System.out.print("¿Desea registrar una marca nueva? (S/N): ");
+
+            String respuesta = entrada.nextLine();
+
+            if (!respuesta.equalsIgnoreCase("S")) {
+                return null;
+            }
+
+            System.out.print("Nombre de la marca: ");
+            String nombreMarca = entrada.nextLine();
+
+            Marca nuevaMarca = new Marca(nombreMarca);
+            concesionario.agregarMarca(nuevaMarca);
+
+            return crearModelo(nuevaMarca);
         }
 
-        System.out.println("\nSeleccione la marca:");
+        System.out.println("\nSeleccione la marca del vehículo:");
         for (int i = 0; i < concesionario.getMarcas().size(); i++) {
             System.out.println((i + 1) + ". "
                     + concesionario.getMarcas().get(i).getNombre());
@@ -80,28 +94,38 @@ public class MenuVehiculos {
             return null;
         }
 
-        Marca marca = concesionario.getMarcas().get(opcionMarca - 1);
+        Marca marcaSeleccionada =
+                concesionario.getMarcas().get(opcionMarca - 1);
 
-        if (marca.getModelos().isEmpty()) {
-            System.out.println("La marca seleccionada no tiene modelos registrados.");
-            return null;
+        if (marcaSeleccionada.getModelos().isEmpty()) {
+            System.out.println("Esta marca todavía no tiene modelos registrados.");
+            return crearModelo(marcaSeleccionada);
         }
 
-        System.out.println("\nSeleccione el modelo:");
-        for (int i = 0; i < marca.getModelos().size(); i++) {
+        System.out.println("\nModelos de " + marcaSeleccionada.getNombre() + ":");
+        for (int i = 0; i < marcaSeleccionada.getModelos().size(); i++) {
             System.out.println((i + 1) + ". "
-                    + marca.getModelos().get(i).getNombre());
+                    + marcaSeleccionada.getModelos().get(i).getNombre());
         }
+
+        System.out.println("0. Crear un nuevo modelo");
+        System.out.print("Seleccione el modelo: ");
 
         int opcionModelo = entrada.nextInt();
         entrada.nextLine();
 
-        if (opcionModelo < 1 || opcionModelo > marca.getModelos().size()) {
+        if (opcionModelo == 0) {
+            MenuModelos menuModelos = new MenuModelos(entrada, concesionario);
+            return menuModelos.agregarModelo(marcaSeleccionada);
+        }
+
+        if (opcionModelo < 1
+                || opcionModelo > marcaSeleccionada.getModelos().size()) {
             System.out.println("Opción de modelo no válida.");
             return null;
         }
 
-        return marca.getModelos().get(opcionModelo - 1);
+        return marcaSeleccionada.getModelos().get(opcionModelo - 1);
     }
 
     public void agregarVehiculo(){
