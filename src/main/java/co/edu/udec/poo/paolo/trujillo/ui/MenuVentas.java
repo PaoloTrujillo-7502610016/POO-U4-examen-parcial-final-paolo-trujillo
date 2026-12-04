@@ -5,6 +5,7 @@ import co.edu.udec.poo.paolo.trujillo.domain.model.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Scanner;
+import java.util.List;
 
 public class MenuVentas {
 
@@ -21,9 +22,8 @@ public class MenuVentas {
 
         do {
             System.out.println("\n**** Registro de Ventas ****");
-            System.out.println("1. Seleccionar el punto de venta");
-            System.out.println("2. Registrar venta en un servicio oficial");
-            System.out.println("3. Consultar ventas");
+            System.out.println("1. Registrar Venta");
+            System.out.println("2. Consultar ventas del concesionario");
             System.out.println("0. Volver al menu principal");
             System.out.print("Seleccione una opcion: ");
 
@@ -35,30 +35,6 @@ public class MenuVentas {
                     seleccionarPuntoVenta();
                     break;
                 case 2:
-                    if (puntoVenta.getServiciosOficiales().isEmpty()) {
-                        System.out.println("No hay servicios oficiales registrados.");
-                        break;
-                    }
-
-                    System.out.println("Servicios oficiales registrados:");
-                    for (int i = 0; i < concesionario.getServiciosOficiales().size(); i++) {
-                        System.out.println((i + 1) + ". "
-                                + concesionario.getServiciosOficiales().get(i).getNombre());
-                    }
-
-                    System.out.print("Seleccione el servicio oficial: ");
-                    int seleccion = entrada.nextInt();
-                    entrada.nextLine();
-
-                    if (seleccion < 1 || seleccion > concesionario.getServiciosOficiales().size()) {
-                        System.out.println("Selección no válida.");
-                        break;
-                    }
-
-                    ServicioOficial servicio = concesionario.getServiciosOficiales().get(seleccion - 1);
-                    new MenuVentas(entrada, servicio).menuVentas();
-                    break;
-                case 3:
                     consultarVentas();
                     break;
                 case 0:
@@ -227,6 +203,55 @@ public class MenuVentas {
                 venta,
                 vehiculo
         );
+
+        List<EquipamientoModelo> equipamientos = vehiculo.getModelo().getEquipamientos();
+
+        if (!equipamientos.isEmpty()) {
+            System.out.println("\nAgregar equipamientos a la venta?");
+            System.out.println("1. Sí");
+            System.out.println("2. No");
+            System.out.print("Seleccione una opción: ");
+
+            int agregar = entrada.nextInt();
+            entrada.nextLine();
+
+            if (agregar == 1) {
+                System.out.println("\nEquipamientos disponibles:");
+
+                for (int i = 0; i < equipamientos.size(); i++) {
+                    EquipamientoModelo em = equipamientos.get(i);
+                    System.out.println((i + 1) + ". " + em.getTipo()
+                            + " - $" + em.getPrecio());
+                }
+
+                System.out.print("Seleccione el equipamiento: ");
+                int seleccion = entrada.nextInt();
+                entrada.nextLine();
+
+                if (seleccion >= 1 && seleccion <= equipamientos.size()) {
+                    EquipamientoModelo em = equipamientos.get(seleccion - 1);
+
+                    System.out.print("Ingrese la cantidad: ");
+                    int cantidad = entrada.nextInt();
+                    entrada.nextLine();
+
+                    if (cantidad > 0) {
+                        new DetalleVentaEquipamiento(
+                                cantidad,
+                                em.getPrecio(),
+                                venta,
+                                em.getEquipamiento()
+                        );
+
+                        System.out.println("Equipamiento agregado a la venta.");
+                    } else {
+                        System.out.println("La cantidad debe ser mayor que cero.");
+                    }
+                } else {
+                    System.out.println("Selección no válida.");
+                }
+            }
+        }
 
 
         // Actualizar el estado del vehículo

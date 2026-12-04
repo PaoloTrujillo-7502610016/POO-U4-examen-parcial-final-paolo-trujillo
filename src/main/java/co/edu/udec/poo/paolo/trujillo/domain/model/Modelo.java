@@ -87,6 +87,9 @@ public class Modelo {
     public double getDescuento() {
         return descuento;
     }
+    public List<EquipamientoModelo> getEquipamientos() {
+        return equipamientos;
+    }
 
 
 }

@@ -29,6 +29,12 @@ public class EquipamientoModelo { //Esta clase conecta Equipamiento con Modelo
     public Modelo getModelo() {
         return modelo;
     }
+    public String getTipo() {
+        return tipo;
+    }
+    public double getPrecio() {
+        return precio;
+    }
 
 
 
