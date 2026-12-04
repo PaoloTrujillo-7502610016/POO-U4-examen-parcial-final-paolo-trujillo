@@ -4,7 +4,11 @@ import java.util.Scanner;
 
 public class MenuVehiculos {
 
-    private Scanner entrada = new Scanner(System.in);
+    private Scanner entrada;
+
+    public MenuVehiculos(Scanner entrada){
+        this.entrada =  entrada;
+    }
 
     public void menuVehiculo(){
 
@@ -14,6 +18,7 @@ public class MenuVehiculos {
             System.out.println("\n**** Gestion de Vehiculos ***\n");
             System.out.println("1. Agregar Vehiculo");
             System.out.println("2. Consultar Vehiculos");
+            System.out.println("0. Volver a menu principal");
             System.out.print("Selecciones una opcion del menu:");
             opcion = entrada.nextInt();
             entrada.nextLine();
@@ -28,7 +33,7 @@ public class MenuVehiculos {
                     break;
 
                 case 0:
-                    System.out.println("Saliendo del programa.");
+                    System.out.println("Volviendo al menu principal.");
                     break;
                 default:
                     System.out.println("\n!!Opcion no valida, intente de nuevo...");

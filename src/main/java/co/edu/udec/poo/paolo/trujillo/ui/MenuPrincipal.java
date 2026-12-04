@@ -4,7 +4,11 @@ import java.util.Scanner;
 
 public class MenuPrincipal {
 
-    private Scanner entrada = new Scanner(System.in);
+    private Scanner entrada;
+
+    public MenuPrincipal(Scanner entrada) {
+        this.entrada = entrada;
+    }
 
     public void mostrarMenu(){
 
@@ -23,7 +27,7 @@ public class MenuPrincipal {
 
             switch (opcion) {
                 case 1:
-                    MenuVehiculos menuVehiculos = new MenuVehiculos();
+                    MenuVehiculos menuVehiculos = new MenuVehiculos(entrada);
                     menuVehiculos.menuVehiculo();
                     break;
 
