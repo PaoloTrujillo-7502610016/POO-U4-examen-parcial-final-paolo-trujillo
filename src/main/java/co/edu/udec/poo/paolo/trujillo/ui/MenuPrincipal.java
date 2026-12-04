@@ -3,6 +3,7 @@ package co.edu.udec.poo.paolo.trujillo.ui;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Marca;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
+import co.edu.udec.poo.paolo.trujillo.ui.MenuVendedores;
 
 import java.util.Scanner;
 
@@ -40,7 +41,9 @@ public class MenuPrincipal {
                     break;
 
                 case 2:
-                    System.out.println("Se ha seleccionado Gestion de Vendedores.");
+                    MenuVendedores menuVendedores =
+                            new MenuVendedores(entrada, concesionario);
+                    menuVendedores.menuVendedores();
                     break;
 
                 case 3:
