@@ -4,13 +4,13 @@ import java.time.LocalDate;
 
 public class Mantenimiento {
     //Atributos:
-    private LocalDate fechaMantenimiento;
+    private String fechaMantenimiento;
     private String descripcion;
     private String tipoMantenimiento;
     private Vehiculo vehiculo;
 
     //Cosntrcutor:
-    public Mantenimiento(LocalDate fechaMantenimiento, String descripcion, String tipoMantenimiento, Vehiculo vehiculo) {
+    public Mantenimiento(String fechaMantenimiento, String descripcion, String tipoMantenimiento, Vehiculo vehiculo) {
       this.fechaMantenimiento = fechaMantenimiento;
       this.descripcion = descripcion;
       this.tipoMantenimiento = tipoMantenimiento;
@@ -24,6 +24,15 @@ public class Mantenimiento {
     //getter
     public Vehiculo getVehiculo() {
         return vehiculo;
+    }
+    public String getFechaMantenimiento() {
+        return fechaMantenimiento;
+    }
+    public String getDescripcion() {
+        return descripcion;
+    }
+    public String getTipoMantenimiento() {
+        return tipoMantenimiento;
     }
 
 

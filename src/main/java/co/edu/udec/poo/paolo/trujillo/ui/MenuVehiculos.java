@@ -4,6 +4,9 @@ import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Marca;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Vehiculo;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Mantenimiento;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 import java.util.Scanner;
 
@@ -26,7 +29,9 @@ public class MenuVehiculos {
             System.out.println("2. Consultar Vehiculos");
             System.out.println("3. Buscar vehiculo por numero de bastidor:");
             System.out.println("4. Cambiar estado de un vehiculo");
-            System.out.println("5. Eliminar vehiculo");
+            System.out.println("5. Agregar mantenimiento a un vehículo");
+            System.out.println("6. Consultar mantenimientos de un vehículo");
+            System.out.println("7. Eliminar vehiculo");
             System.out.println("0. Volver a menu principal");
             System.out.print("Selecciones una opcion del menu:");
             opcion = entrada.nextInt();
@@ -47,6 +52,12 @@ public class MenuVehiculos {
                     cambiarEstadoVehiculo();
                     break;
                 case 5:
+                    agregarMantenimiento();
+                    break;
+                case 6:
+                    consultarMantenimientos();
+                    break;
+                case 7:
                     eliminarVehiculo();
                     break;
                 case 0:
@@ -243,6 +254,54 @@ public class MenuVehiculos {
         }
         vehiculo.cambiarEstado(nuevoEstado);
         System.out.println("El estado del vehiculo se actualizo correctamente.");
+    }
+
+    private void agregarMantenimiento() {
+        System.out.println("\n* Agregar mantenimiento a un vehículo ");
+        System.out.print("Ingrese el número de bastidor: ");
+        String bastidor = entrada.nextLine();
+        Vehiculo vehiculo = concesionario.buscarVehiculoPorBastidor(bastidor);
+        if (vehiculo == null) {
+            System.out.println("No se encontró un vehículo con ese número de bastidor.");
+            return;
+        }
+        System.out.println("Vehículo: "
+                + vehiculo.getModelo().getMarca().getNombre() + " "
+                + vehiculo.getModelo().getNombre());
+        System.out.print("Fecha del mantenimiento (AAAA-MM-DD): ");
+        String fechaMantenimiento = entrada.nextLine();
+        System.out.print("Descripción del mantenimiento: ");
+        String descripcion = entrada.nextLine();
+        System.out.print("Tipo de mantenimiento: ");
+        String tipo = entrada.nextLine();
+
+        new Mantenimiento(fechaMantenimiento, descripcion, tipo, vehiculo);
+        System.out.println("El mantenimiento se registró correctamente.");
+    }
+
+    private void consultarMantenimientos() {
+        System.out.println("\n* Consultar mantenimientos de un vehículo ");
+        System.out.print("Ingrese el número de bastidor: ");
+        String bastidor = entrada.nextLine();
+        Vehiculo vehiculo = concesionario.buscarVehiculoPorBastidor(bastidor);
+        if (vehiculo == null) {
+            System.out.println("No se encontró un vehículo con ese número de bastidor.");
+            return;
+        }
+        System.out.println("\nVehículo: "
+                + vehiculo.getModelo().getMarca().getNombre() + " "
+                + vehiculo.getModelo().getNombre());
+        if (vehiculo.getMantenimientos().isEmpty()) {
+            System.out.println("Este vehículo no tiene mantenimientos registrados.");
+            return;
+        }
+        System.out.println("\nMantenimientos registrados:");
+
+        for (Mantenimiento mantenimiento : vehiculo.getMantenimientos()) {
+            System.out.println("Fecha: " + mantenimiento.getFechaMantenimiento());
+            System.out.println("Tipo: " + mantenimiento.getTipoMantenimiento());
+            System.out.println("Descripción: " + mantenimiento.getDescripcion());
+        }
     }
 
     private void eliminarVehiculo(){

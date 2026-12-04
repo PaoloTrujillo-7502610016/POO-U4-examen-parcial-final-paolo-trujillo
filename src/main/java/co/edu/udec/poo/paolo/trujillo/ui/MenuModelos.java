@@ -95,13 +95,16 @@ public class MenuModelos {
         return nuevoModelo;
     }
 
-    private void agregarEquipamientos(Modelo modelo){
-        Scanner entrada = new Scanner(System.in);
+    private void agregarEquipamientos(Modelo modelo) {
+        int opcion;
+
         do {
-            System.out.print("Agregar equipamientos al modelo: ");
-            System.out.println("1. Si");
+            System.out.println("\n¿Desea agregar equipamientos al modelo?");
+            System.out.println("1. Sí");
             System.out.println("2. No");
-            int opcion = entrada.nextInt();
+            System.out.print("Seleccione una opción: ");
+
+            opcion = entrada.nextInt();
             entrada.nextLine();
 
             switch (opcion) {
@@ -115,23 +118,22 @@ public class MenuModelos {
                     System.out.print("Precio: ");
                     double precio = entrada.nextDouble();
                     entrada.nextLine();
-
-                    Equipamiento equipamiento = new Equipamiento(nombre, descripcion);
-
+                    Equipamiento equipamiento =
+                            new Equipamiento(nombre, descripcion);
                     new EquipamientoModelo(
                             tipo,
                             precio,
                             equipamiento,
                             modelo
                     );
+                    System.out.println("Equipamiento agregado al modelo.");
                     break;
                 case 2:
+                    System.out.println("No se agregarán más equipamientos.");
                     break;
                 default:
-                    System.out.println("\n!!Opcion no valida, intente de nuevo...");
+                    System.out.println("Opción no válida. Intente de nuevo.");
             }
-
-        }while(opcion!=2);
-
+        } while (opcion != 2);
     }
 }
