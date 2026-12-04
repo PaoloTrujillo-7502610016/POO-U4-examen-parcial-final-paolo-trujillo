@@ -29,6 +29,10 @@ public class Marca {
         }
     }
 
+    //getter
+    public String getNombre() {
+        return nombre;
+    }
 
 
 

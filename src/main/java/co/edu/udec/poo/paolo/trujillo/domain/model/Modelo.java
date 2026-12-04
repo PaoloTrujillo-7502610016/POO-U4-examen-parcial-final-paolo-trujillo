@@ -69,11 +69,14 @@ public class Modelo {
         }
     }
 
+    //getter:
+    public String getNombre() {
+        return nombre;
+    }
 
-
-
-
-
+    public Marca getMarca() {
+        return marca;
+    }
 
 
 }
