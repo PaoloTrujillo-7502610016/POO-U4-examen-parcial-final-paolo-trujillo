@@ -1,11 +1,12 @@
 package co.edu.udec.poo.paolo.trujillo.ui;
-
 import co.edu.udec.poo.paolo.trujillo.domain.model.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Scanner;
 import java.util.List;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 public class MenuVentas {
 
@@ -85,6 +86,9 @@ public class MenuVentas {
     }
 
     private void registrarVenta(PuntoVenta puntoVenta) {
+        NumberFormat formatoDinero =
+                NumberFormat.getNumberInstance(Locale.forLanguageTag("es-CO"));
+        formatoDinero.setMaximumFractionDigits(2);
         System.out.println("\n* Registrar nueva venta ");
 
         //Seleccionar el vehículo
@@ -221,7 +225,7 @@ public class MenuVentas {
                 for (int i = 0; i < equipamientos.size(); i++) {
                     EquipamientoModelo em = equipamientos.get(i);
                     System.out.println((i + 1) + ". " + em.getTipo()
-                            + " - $" + em.getPrecio());
+                            + " - $" + formatoDinero.format(em.getPrecio()));
                 }
 
                 System.out.print("Seleccione el equipamiento: ");
@@ -261,7 +265,8 @@ public class MenuVentas {
         System.out.println("Cliente: "+cliente.getNombres()+" "+ cliente.getApellidos());
         System.out.println("Vehiculo: "+vehiculo.getNumeroBastidor());
         System.out.println("Vendedor: "+vendedorSeleccionado.getNombres()+" "+vendedorSeleccionado.getApellidos());
-        System.out.println("Total de la venta: "+ venta.calcularTotal());
+        System.out.println("Total de la venta: $"
+                + formatoDinero.format(venta.calcularTotal()));
     }
 
     private void consultarVentas() {
@@ -283,6 +288,10 @@ public class MenuVentas {
 
         int numeroVenta = 1;
 
+        NumberFormat formatoDinero =
+                NumberFormat.getNumberInstance(Locale.forLanguageTag("es-CO"));
+        formatoDinero.setMaximumFractionDigits(2);
+
         for (Venta venta : puntoVenta.getVentas()) {
             System.out.println("\nVenta " + numeroVenta);
             System.out.println("Cliente: " + venta.getCliente().getNombres()
@@ -297,22 +306,22 @@ public class MenuVentas {
                         + vehiculo.getModelo().getMarca().getNombre()
                         + " " + vehiculo.getModelo().getNombre());
                 System.out.println("Bastidor: " + vehiculo.getNumeroBastidor());
-                System.out.println("Precio: $" + detalle.getPrecioVenta());
+                System.out.println("Precio: $" + formatoDinero.format(detalle.getPrecioVenta()));
                 System.out.println("Descuento aplicado: "
                         + detalle.getDescuentoAplicado() + "%");
                 System.out.println("Subtotal del vehículo: $"
-                        + detalle.calcularSubtotal());
+                        + formatoDinero.format(detalle.calcularSubtotal()));
                 System.out.println("Fecha de entrega: " + detalle.getFechaEntrega());
             }
             for (DetalleVentaEquipamiento detalle : venta.getDetallesEquipamiento()) {
                 System.out.println("Equipamiento: "
                         + detalle.getEquipamiento().getNombre()
                         + " | Cantidad: " + detalle.getCantidad()
-                        + " | Subtotal: $" + detalle.calcularSubtotal());
+                        + " | Subtotal: $" + formatoDinero.format(detalle.calcularSubtotal()));
             }
             System.out.println("Medio de pago: " + venta.getMedioPago());
             System.out.println("Modalidad de pago: " + venta.getModalidadPago());
-            System.out.println("Total: $" + venta.calcularTotal());
+            System.out.println("Total: $" + formatoDinero.format(venta.calcularTotal()));
 
             numeroVenta++;
         }

@@ -3,6 +3,8 @@ package co.edu.udec.poo.paolo.trujillo.ui;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Marca;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
+import co.edu.udec.poo.paolo.trujillo.domain.model.Equipamiento;
+import co.edu.udec.poo.paolo.trujillo.domain.model.EquipamientoModelo;
 
 import java.util.Scanner;
 
@@ -88,8 +90,48 @@ public class MenuModelos {
                 tipoGarantia,
                 marca
         );
-
+        agregarEquipamientos(nuevoModelo);
         System.out.println("Modelo asociado a la marca " + marca.getNombre());
         return nuevoModelo;
+    }
+
+    private void agregarEquipamientos(Modelo modelo){
+        Scanner entrada = new Scanner(System.in);
+        do {
+            System.out.print("Agregar equipamientos al modelo: ");
+            System.out.println("1. Si");
+            System.out.println("2. No");
+            int opcion = entrada.nextInt();
+            entrada.nextLine();
+
+            switch (opcion) {
+                case 1:
+                    System.out.print("Nombre del equipamiento: ");
+                    String nombre = entrada.nextLine();
+                    System.out.print("Descripción: ");
+                    String descripcion = entrada.nextLine();
+                    System.out.print("Tipo de equipamiento: ");
+                    String tipo = entrada.nextLine();
+                    System.out.print("Precio: ");
+                    double precio = entrada.nextDouble();
+                    entrada.nextLine();
+
+                    Equipamiento equipamiento = new Equipamiento(nombre, descripcion);
+
+                    new EquipamientoModelo(
+                            tipo,
+                            precio,
+                            equipamiento,
+                            modelo
+                    );
+                    break;
+                case 2:
+                    break;
+                default:
+                    System.out.println("\n!!Opcion no valida, intente de nuevo...");
+            }
+
+        }while(opcion!=2);
+
     }
 }
