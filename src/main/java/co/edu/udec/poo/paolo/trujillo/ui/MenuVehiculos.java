@@ -5,8 +5,6 @@ import co.edu.udec.poo.paolo.trujillo.domain.model.Marca;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Vehiculo;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Mantenimiento;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
 
 import java.util.Scanner;
 

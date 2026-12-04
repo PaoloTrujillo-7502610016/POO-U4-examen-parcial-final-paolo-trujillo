@@ -1,10 +1,8 @@
 package co.edu.udec.poo.paolo.trujillo.ui;
 
 import co.edu.udec.poo.paolo.trujillo.domain.model.Concesionario;
-import co.edu.udec.poo.paolo.trujillo.domain.model.Marca;
 import co.edu.udec.poo.paolo.trujillo.domain.model.Modelo;
-import co.edu.udec.poo.paolo.trujillo.ui.MenuVendedores;
-import co.edu.udec.poo.paolo.trujillo.domain.model.ServicioOficial;
+
 
 import java.util.Scanner;
 
