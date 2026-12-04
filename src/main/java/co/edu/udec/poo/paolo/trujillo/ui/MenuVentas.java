@@ -22,6 +22,7 @@ public class MenuVentas {
         do {
             System.out.println("\n**** Registro de Ventas ****");
             System.out.println("1. Registrar venta");
+            System.out.println("2. Consultar ventas");
             System.out.println("0. Volver al menu principal");
             System.out.print("Seleccione una opcion: ");
 
@@ -31,6 +32,9 @@ public class MenuVentas {
             switch (opcion) {
                 case 1:
                     registrarVenta();
+                    break;
+                case 2:
+                    consultarVentas();
                     break;
                 case 0:
                     System.out.println("Volviendo al menu principal.");
@@ -172,4 +176,24 @@ public class MenuVentas {
         System.out.println("Vendedor: "+vendedorSeleccionado.getNombres()+" "+vendedorSeleccionado.getApellidos());
         System.out.println("Total de la venta: "+ venta.calcularTotal());
     }
+
+    private void consultarVentas() {
+        System.out.println("\n* Ventas registradas: ");
+
+        if (concesionario.getVentas().isEmpty()) {
+            System.out.println("No hay ventas registradas.");
+            return;
+        }
+
+        for (Venta venta : concesionario.getVentas()) {
+            System.out.println("\nCliente: " +venta.getCliente().getNombres()+" "+ venta.getCliente().getApellidos());
+            System.out.println("\nVendedor: " +venta.getVendedor().getNombres()+" "+ venta.getVendedor().getApellidos());
+            System.out.println("\nPunto de venta: " +venta.getPuntoVenta().getNombre());
+            System.out.println("\nFecha de venta: " +venta.getFechaVenta());
+            System.out.println("\nMedio de pago: " +venta.getMedioPago());
+            System.out.println("\nModalidad de pago: " +venta.getModalidadPago());
+
+        }
+    }
+
 }

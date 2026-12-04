@@ -65,8 +65,16 @@ public abstract class PuntoVenta {
         return null;
     }
 
+    //getter
+
     public List<Vendedor> getVendedores() {
         return vendedores;
+    }
+    public List<Venta> getVentas() {
+        return ventas;
+    }
+    public String getNombre() {
+        return nombre;
     }
 
 

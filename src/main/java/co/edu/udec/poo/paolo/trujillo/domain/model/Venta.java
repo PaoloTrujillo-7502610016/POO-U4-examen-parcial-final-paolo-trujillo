@@ -95,5 +95,15 @@ public class Venta {
         return puntoVenta;
     }
 
+    public LocalDate getFechaVenta() {
+        return fechaVenta;
+    }
+    public String getMedioPago() {
+        return medioPago;
+    }
+    public String getModalidadPago() {
+        return modalidadPago;
+    }
+
 
 }
