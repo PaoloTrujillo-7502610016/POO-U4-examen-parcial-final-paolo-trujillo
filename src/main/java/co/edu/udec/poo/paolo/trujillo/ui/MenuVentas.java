@@ -136,6 +136,8 @@ public class MenuVentas {
         String motivoCompra = entrada.nextLine();
         System.out.print("Calificacion de satisfaccion (De 1 a 5): ");
         String calificacionSatisfaccion = entrada.nextLine();
+        System.out.print("Fecha de entrega (AAAA-MM-DD): ");
+        LocalDate fechaEntrega = LocalDate.parse(entrada.nextLine());
 
         Venta venta = new Venta(
                 LocalDate.now(),
@@ -153,9 +155,6 @@ public class MenuVentas {
         );
 
         // Crear el detalle de venta con el precio del modelo
-        System.out.print("Fecha de entrega (AAAA-MM-DD): ");
-        LocalDate fechaEntrega = LocalDate.parse(entrada.nextLine());
-
         double precio = vehiculo.getModelo().getPrecio();
         double descuento = vehiculo.getModelo().getDescuento();
 
@@ -185,14 +184,19 @@ public class MenuVentas {
             return;
         }
 
+        int numeroVenta = 1;
+
         for (Venta venta : concesionario.getVentas()) {
+            System.out.println("\nVenta " + numeroVenta+ ": ");
             System.out.println("\nCliente: " +venta.getCliente().getNombres()+" "+ venta.getCliente().getApellidos());
             System.out.println("\nVendedor: " +venta.getVendedor().getNombres()+" "+ venta.getVendedor().getApellidos());
             System.out.println("\nPunto de venta: " +venta.getPuntoVenta().getNombre());
             System.out.println("\nFecha de venta: " +venta.getFechaVenta());
             System.out.println("\nMedio de pago: " +venta.getMedioPago());
             System.out.println("\nModalidad de pago: " +venta.getModalidadPago());
+            System.out.println("Total de la venta: $" + venta.calcularTotal());
 
+            numeroVenta++;
         }
     }
 
