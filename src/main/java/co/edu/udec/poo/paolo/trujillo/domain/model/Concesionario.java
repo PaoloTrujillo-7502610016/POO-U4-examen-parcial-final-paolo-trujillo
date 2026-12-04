@@ -18,7 +18,9 @@ public class Concesionario extends PuntoVenta {
 
     //Metodos:
     public void agregarServicioOficial(ServicioOficial servicioOficial){
-        if(servicioOficial != null && !serviciosOficiales.contains(servicioOficial)){
+        if(servicioOficial != null
+                && servicioOficial.getConcesionario() == this
+                && !serviciosOficiales.contains(servicioOficial)){
             serviciosOficiales.add(servicioOficial);
         }
     }
