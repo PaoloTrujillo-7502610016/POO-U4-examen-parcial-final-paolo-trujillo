@@ -79,7 +79,7 @@ public class MenuVehiculos {
         entrada.nextLine();
         System.out.println("Color:");
         String color = entrada.nextLine();
-        System.out.println("Condicion del vehiculo (nuevo o usado):");
+        System.out.println("Condicion del vehiculo (Nuevo o Usado):");
         String condicion = entrada.nextLine();
         System.out.println("Estado del vehiculo (Disponible, Vendido, Agotado, Encargado a tienda):");
         String estado = entrada.nextLine();

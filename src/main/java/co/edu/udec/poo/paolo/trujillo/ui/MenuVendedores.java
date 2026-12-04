@@ -51,6 +51,13 @@ public class MenuVendedores {
         String apellidos = entrada.nextLine();
         System.out.print("NIF: ");
         String nif = entrada.nextLine();
+        for (Vendedor vendedor : concesionario.getVendedores()) {
+            if (vendedor.getNIF().equalsIgnoreCase(nif)) {
+                System.out.println("Ya existe un vendedor con ese NIF.");
+                return;
+            }
+            /*Validacion para evitar NIF de vendedores duplicado*/
+        }
         System.out.print("Email: ");
         String email = entrada.nextLine();
         System.out.print("Telefono: ");

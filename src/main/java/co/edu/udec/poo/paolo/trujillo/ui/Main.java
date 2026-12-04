@@ -31,7 +31,7 @@ public class Main {
         Modelo modelo = new Modelo(
                 "Tacoma",
                 75800000,
-                0,
+                3,
                 "10",
                 3500,
                 6,

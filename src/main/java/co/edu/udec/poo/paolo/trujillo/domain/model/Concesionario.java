@@ -32,4 +32,12 @@ public class Concesionario extends PuntoVenta {
         }
     }
 
+    //getters
+    public List<ServicioOficial> getServiciosOficiales() {
+        return serviciosOficiales;
+    }
+    public List<Marca> getMarcas() {
+        return marcas;
+    }
+
 }

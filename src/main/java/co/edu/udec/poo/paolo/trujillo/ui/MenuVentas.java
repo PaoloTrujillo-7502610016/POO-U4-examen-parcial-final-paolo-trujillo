@@ -21,8 +21,9 @@ public class MenuVentas {
 
         do {
             System.out.println("\n**** Registro de Ventas ****");
-            System.out.println("1. Registrar venta");
-            System.out.println("2. Consultar ventas");
+            System.out.println("1. Seleccionar el punto de venta");
+            System.out.println("2. Registrar venta en un servicio oficial");
+            System.out.println("3. Consultar ventas");
             System.out.println("0. Volver al menu principal");
             System.out.print("Seleccione una opcion: ");
 
@@ -31,9 +32,33 @@ public class MenuVentas {
 
             switch (opcion) {
                 case 1:
-                    registrarVenta();
+                    seleccionarPuntoVenta();
                     break;
                 case 2:
+                    if (puntoVenta.getServiciosOficiales().isEmpty()) {
+                        System.out.println("No hay servicios oficiales registrados.");
+                        break;
+                    }
+
+                    System.out.println("Servicios oficiales registrados:");
+                    for (int i = 0; i < concesionario.getServiciosOficiales().size(); i++) {
+                        System.out.println((i + 1) + ". "
+                                + concesionario.getServiciosOficiales().get(i).getNombre());
+                    }
+
+                    System.out.print("Seleccione el servicio oficial: ");
+                    int seleccion = entrada.nextInt();
+                    entrada.nextLine();
+
+                    if (seleccion < 1 || seleccion > concesionario.getServiciosOficiales().size()) {
+                        System.out.println("Selección no válida.");
+                        break;
+                    }
+
+                    ServicioOficial servicio = concesionario.getServiciosOficiales().get(seleccion - 1);
+                    new MenuVentas(entrada, servicio).menuVentas();
+                    break;
+                case 3:
                     consultarVentas();
                     break;
                 case 0:
@@ -46,14 +71,51 @@ public class MenuVentas {
         } while (opcion != 0);
     }
 
-    private void registrarVenta() {
+    private void seleccionarPuntoVenta() {
+        System.out.println("\n* Seleccionar punto de venta");
+        System.out.println("1. Concesionario");
+
+        for (int i = 0; i < concesionario.getServiciosOficiales().size(); i++) {
+            System.out.println((i + 2) + ". "
+                    + concesionario.getServiciosOficiales().get(i).getNombre());
+        }
+
+        System.out.println("0. Volver");
+        System.out.print("Seleccione una opción: ");
+
+        int opcion = entrada.nextInt();
+        entrada.nextLine();
+
+        if (opcion == 0) {
+            return;
+        }
+
+        if (opcion == 1) {
+            registrarVenta(concesionario);
+            return;
+        }
+
+        int indiceServicio = opcion - 2;
+
+        if (indiceServicio >= 0
+                && indiceServicio < concesionario.getServiciosOficiales().size()) {
+            ServicioOficial servicio =
+                    concesionario.getServiciosOficiales().get(indiceServicio);
+
+            registrarVenta(servicio);
+        } else {
+            System.out.println("Opción no válida.");
+        }
+    }
+
+    private void registrarVenta(PuntoVenta puntoVenta) {
         System.out.println("\n* Registrar nueva venta ");
 
         //Seleccionar el vehículo
         System.out.print("Numero de bastidor del vehiculo: ");
         String bastidor = entrada.nextLine();
 
-        Vehiculo vehiculo = concesionario.buscarVehiculoPorBastidor(bastidor);
+        Vehiculo vehiculo = puntoVenta.buscarVehiculoPorBastidor(bastidor);
 
         if (vehiculo == null) {
             System.out.println("No se encontro el vehiculo con ese bastidor.");
@@ -66,13 +128,13 @@ public class MenuVentas {
         }
 
         // Seleccionar un vendedor
-        if (concesionario.getVendedores().isEmpty()) {
+        if (puntoVenta.getVendedores().isEmpty()) {
             System.out.println("No hay vendedores registrados. Registre uno antes de continuar.");
             return;
         }
 
         System.out.println("\nVendedores registrados:");
-        for (Vendedor vendedor : concesionario.getVendedores()) {
+        for (Vendedor vendedor : puntoVenta.getVendedores()) {
             System.out.println(vendedor.getNIF()+" - "+vendedor.getNombres()+" "+vendedor.getApellidos());
         }
 
@@ -81,7 +143,7 @@ public class MenuVentas {
 
         Vendedor vendedorSeleccionado = null;
 
-        for (Vendedor vendedor : concesionario.getVendedores()) {
+        for (Vendedor vendedor : puntoVenta.getVendedores()) {
             if (vendedor.getNIF().equalsIgnoreCase(nifVendedor)) {
                 vendedorSeleccionado = vendedor;
                 break;
@@ -122,7 +184,7 @@ public class MenuVentas {
 
         // Datos de la venta
         System.out.println("\n* Datos de la venta ");
-        System.out.print("Medio de pago: ");
+        System.out.print("Medio de pago (Efectivo, Tarjeta):");
         String medioPago = entrada.nextLine();
         System.out.print("Modalidad de pago (Contado o Credito): ");
         String modalidadPago = entrada.nextLine();
@@ -151,7 +213,7 @@ public class MenuVentas {
                 calificacionSatisfaccion,
                 cliente,
                 vendedorSeleccionado,
-                concesionario
+                puntoVenta
         );
 
         // Crear el detalle de venta con el precio del modelo
@@ -165,6 +227,7 @@ public class MenuVentas {
                 venta,
                 vehiculo
         );
+
 
         // Actualizar el estado del vehículo
         vehiculo.cambiarEstado("Vendido");

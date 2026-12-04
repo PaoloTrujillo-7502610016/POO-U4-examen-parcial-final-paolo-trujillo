@@ -17,9 +17,9 @@ public class Venta {
     private String calificacionSatisfaccion;
     private Cliente cliente;
     private Vendedor vendedor;
-    private PuntoVenta puntoVenta;
     private List<DetalleVenta>  detallesVenta = new ArrayList<>();
     private List<DetalleVentaEquipamiento>  detallesEquipamiento = new ArrayList<>();
+    private PuntoVenta puntoVenta;
 
     //Constructor:
     public Venta(LocalDate fechaVenta, String horaVenta, String medioPago, String modalidadPago, String motivoFinanciamiento, String metodoContactoInicial, String fuenteReferencia, String motivoCompra, String calificacionSatisfaccion,Cliente cliente, Vendedor vendedor, PuntoVenta puntoVenta) {

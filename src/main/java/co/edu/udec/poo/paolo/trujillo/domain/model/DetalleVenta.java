@@ -26,8 +26,9 @@ public class DetalleVenta {
     }
 
     //Metodos:
-    public double calcularSubtotal(){
-        return precioVenta - descuentoAplicado;
+    public double calcularSubtotal() {
+        double valorDescuento = precioVenta * descuentoAplicado / 100;
+        return precioVenta - valorDescuento;
     }
 
     //getter
@@ -37,5 +38,6 @@ public class DetalleVenta {
     public Vehiculo getVehiculo() {
         return vehiculo;
     }
+
 
 }
