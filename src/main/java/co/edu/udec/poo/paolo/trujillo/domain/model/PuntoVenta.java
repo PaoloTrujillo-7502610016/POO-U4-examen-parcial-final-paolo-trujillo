@@ -38,6 +38,12 @@ public abstract class PuntoVenta {
             vehiculos.add(vehiculo);
         }
     }
+    public boolean eliminarVehiculo(Vehiculo vehiculo) {
+        return vehiculo != null
+                && vehiculo.getPuntoVenta() == this
+                && vehiculos.remove(vehiculo); //Elimina el vehiculo de la coleccion
+    }
+
     public void agregarVendedor(Vendedor vendedor) {
         if(vendedor != null
                 && vendedor.getPuntoVenta() == this //Comprueba que el vendedor si pertenezca a ese punto de venta

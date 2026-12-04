@@ -59,6 +59,11 @@ public class Modelo {
             vehiculos.add(vehiculo); //Se agrega un vehiculo a la coleccion, que pertene al modelo
         }
     }
+    public boolean eliminarVehiculo(Vehiculo vehiculo) {
+        return vehiculo != null
+                && vehiculo.getModelo() == this
+                && vehiculos.remove(vehiculo); //Se elimina un vehiculo de la coleccion
+    }
 
     private List<EquipamientoModelo> equipamientos = new ArrayList<>();
     public void agregarEquipamientoModelo(EquipamientoModelo equipamientoModelo) {

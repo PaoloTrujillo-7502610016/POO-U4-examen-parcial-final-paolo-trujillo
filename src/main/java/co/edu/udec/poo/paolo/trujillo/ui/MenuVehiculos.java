@@ -27,6 +27,7 @@ public class MenuVehiculos {
             System.out.println("2. Consultar Vehiculos");
             System.out.println("3. Buscar vehiculo por numero de bastidor:");
             System.out.println("4. Cambiar estado de un vehiculo");
+            System.out.println("5. Eliminar vehiculo");
             System.out.println("0. Volver a menu principal");
             System.out.print("Selecciones una opcion del menu:");
             opcion = entrada.nextInt();
@@ -45,6 +46,9 @@ public class MenuVehiculos {
                     break;
                 case 4:
                     cambiarEstadoVehiculo();
+                    break;
+                case 5:
+                    eliminarVehiculo();
                     break;
                 case 0:
                     System.out.println("Volviendo al menu principal.");
@@ -164,5 +168,28 @@ public class MenuVehiculos {
         }
         vehiculo.cambiarEstado(nuevoEstado);
         System.out.println("El estado del vehiculo se actualizo correctamente.");
+    }
+
+    private void eliminarVehiculo(){
+        System.out.println("\n* Eliminar un vehiculo *");
+        System.out.println("\nIngrese el numero de bastidor:");
+        String bastidorIngresado = entrada.nextLine();
+
+        Vehiculo vehiculo = concesionario.buscarVehiculoPorBastidor(bastidorIngresado);
+        System.out.println("\nResultado de la busqueda:");
+        if(vehiculo == null){
+            System.out.println("\nNo se encontro el vehiculo consultado");
+            return;
+        }
+
+        boolean eliminadodePuntoVenta = vehiculo.getPuntoVenta().eliminarVehiculo(vehiculo);
+        boolean eliminadodeModelo = vehiculo.getModelo().eliminarVehiculo(vehiculo);
+
+        if (eliminadodePuntoVenta && eliminadodeModelo) {
+            System.out.println("El vehiculo se elimino correctamente.");
+        } else {
+            System.out.println("No se pudo eliminar el vehiculo de todas sus relaciones.");
+        }
+
     }
 }
