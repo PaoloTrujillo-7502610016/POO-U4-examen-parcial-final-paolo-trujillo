@@ -99,7 +99,8 @@ public class MenuVehiculos {
 
         if (marcaSeleccionada.getModelos().isEmpty()) {
             System.out.println("Esta marca todavía no tiene modelos registrados.");
-            return crearModelo(marcaSeleccionada);
+            MenuModelos menuModelos = new MenuModelos(entrada, concesionario);
+            return menuModelos.agregarModelo(marcaSeleccionada);
         }
 
         System.out.println("\nModelos de " + marcaSeleccionada.getNombre() + ":");
