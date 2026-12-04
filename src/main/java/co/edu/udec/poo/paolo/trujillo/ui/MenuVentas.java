@@ -265,27 +265,40 @@ public class MenuVentas {
     }
 
     private void consultarVentas() {
-        System.out.println("\n* Ventas registradas: ");
+        System.out.println("\n* Ventas registradas");
 
-        if (concesionario.getVentas().isEmpty()) {
-            System.out.println("No hay ventas registradas.");
+        imprimirVentas(concesionario);
+
+        for (ServicioOficial servicio : concesionario.getServiciosOficiales()) {
+            imprimirVentas(servicio);
+        }
+    }
+
+    private void imprimirVentas(PuntoVenta puntoVenta) {
+        if (puntoVenta.getVentas().isEmpty()) {
             return;
         }
 
+        System.out.println("\nPunto de venta: " + puntoVenta.getNombre());
+
         int numeroVenta = 1;
 
-        for (Venta venta : concesionario.getVentas()) {
-            System.out.println("\nVenta " + numeroVenta+ ": ");
-            System.out.println("\nCliente: " +venta.getCliente().getNombres()+" "+ venta.getCliente().getApellidos());
-            System.out.println("\nVendedor: " +venta.getVendedor().getNombres()+" "+ venta.getVendedor().getApellidos());
-            System.out.println("\nPunto de venta: " +venta.getPuntoVenta().getNombre());
-            System.out.println("\nFecha de venta: " +venta.getFechaVenta());
+        for (Venta venta : puntoVenta.getVentas()) {
+            System.out.println("\nVenta " + numeroVenta);
+            System.out.println("Cliente: " + venta.getCliente().getNombres()
+                    + " " + venta.getCliente().getApellidos());
+            System.out.println("Vendedor: " + venta.getVendedor().getNombres()
+                    + " " + venta.getVendedor().getApellidos());
+            System.out.println("Fecha: " + venta.getFechaVenta());
+
             for (DetalleVenta detalle : venta.getDetallesVenta()) {
-                System.out.println("Vehículo vendido: "+ detalle.getVehiculo().getNumeroBastidor());
+                System.out.println("Vehículo vendido: "
+                        + detalle.getVehiculo().getNumeroBastidor());
             }
-            System.out.println("\nMedio de pago: " +venta.getMedioPago());
-            System.out.println("\nModalidad de pago: " +venta.getModalidadPago());
-            System.out.println("Total de la venta: $" + venta.calcularTotal());
+
+            System.out.println("Medio de pago: " + venta.getMedioPago());
+            System.out.println("Modalidad de pago: " + venta.getModalidadPago());
+            System.out.println("Total: $" + venta.calcularTotal());
 
             numeroVenta++;
         }
