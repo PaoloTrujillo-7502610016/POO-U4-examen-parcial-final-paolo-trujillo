@@ -77,7 +77,8 @@ public class MenuVehiculos {
             Marca nuevaMarca = new Marca(nombreMarca);
             concesionario.agregarMarca(nuevaMarca);
 
-            return crearModelo(nuevaMarca);
+            MenuModelos menuModelos = new MenuModelos(entrada, concesionario);
+            return menuModelos.agregarModelo(nuevaMarca);
         }
 
         System.out.println("\nSeleccione la marca del vehículo:");

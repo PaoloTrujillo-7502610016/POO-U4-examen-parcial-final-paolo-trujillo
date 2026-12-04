@@ -37,7 +37,11 @@ public class MenuModelos {
         }
 
         Marca marcaSeleccionada = concesionario.getMarcas().get(opcion - 1);
+        agregarModelo(marcaSeleccionada);
+    }
 
+    public Modelo agregarModelo(Marca marca) {
+        System.out.println("\nRegistrar modelo para la marca " + marca.getNombre());
         System.out.print("Nombre del modelo: ");
         String nombre = entrada.nextLine();
         System.out.print("Precio: ");
@@ -68,7 +72,7 @@ public class MenuModelos {
         System.out.print("Tipo de garantía: ");
         String tipoGarantia = entrada.nextLine();
 
-        new Modelo(
+        Modelo nuevoModelo = new Modelo(
                 nombre,
                 precio,
                 descuento,
@@ -82,8 +86,10 @@ public class MenuModelos {
                 eficienciaCombustible,
                 caracteristicasEntretenimiento,
                 tipoGarantia,
-                marcaSeleccionada
+                marca
         );
-        System.out.println("Modelo asociado a la marca "+marcaSeleccionada.getNombre());
+
+        System.out.println("Modelo asociado a la marca " + marca.getNombre());
+        return nuevoModelo;
     }
 }
