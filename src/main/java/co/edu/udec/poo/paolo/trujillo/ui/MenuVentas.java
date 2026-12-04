@@ -295,13 +295,20 @@ public class MenuVentas {
                 System.out.println("Vehículo vendido: "
                         + detalle.getVehiculo().getNumeroBastidor());
             }
-
+            for (DetalleVentaEquipamiento detalle : venta.getDetallesEquipamiento()) {
+                System.out.println("Equipamiento: "
+                        + detalle.getEquipamiento().getNombre()
+                        + " | Cantidad: " + detalle.getCantidad()
+                        + " | Subtotal: $" + detalle.calcularSubtotal());
+            }
             System.out.println("Medio de pago: " + venta.getMedioPago());
             System.out.println("Modalidad de pago: " + venta.getModalidadPago());
             System.out.println("Total: $" + venta.calcularTotal());
 
             numeroVenta++;
         }
+
     }
+
 
 }

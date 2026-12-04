@@ -33,5 +33,17 @@ public class Equipamiento {
         }
     }
 
-
+    //getter
+    public String getNombre() {
+        return nombre;
+    }
+    public String getDescripcion() {
+        return descripcion;
+    }
+    public List<EquipamientoModelo> getModelos() {
+        return modelos;
+    }
+    public List<DetalleVentaEquipamiento> getDetallesVenta() {
+        return detallesVenta;
+    }
 }

@@ -107,6 +107,9 @@ public class Venta {
     public List<DetalleVenta> getDetallesVenta() {
         return detallesVenta;
     }
+    public List<DetalleVentaEquipamiento> getDetallesEquipamiento() {
+        return detallesEquipamiento;
+    }
 
 
 }

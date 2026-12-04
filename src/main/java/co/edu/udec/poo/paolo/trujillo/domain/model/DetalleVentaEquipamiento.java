@@ -35,6 +35,12 @@ public class DetalleVentaEquipamiento {
     public Venta getVenta() {
         return venta;
     }
+    public int getCantidad() {
+        return cantidad;
+    }
+    public double getPrecioUnitario() {
+        return precioUnitario;
+    }
 
 
 }
