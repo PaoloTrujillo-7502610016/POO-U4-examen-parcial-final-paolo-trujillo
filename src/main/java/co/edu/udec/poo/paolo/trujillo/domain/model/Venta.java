@@ -104,6 +104,9 @@ public class Venta {
     public String getModalidadPago() {
         return modalidadPago;
     }
+    public List<DetalleVenta> getDetallesVenta() {
+        return detallesVenta;
+    }
 
 
 }

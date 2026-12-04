@@ -192,6 +192,9 @@ public class MenuVentas {
             System.out.println("\nVendedor: " +venta.getVendedor().getNombres()+" "+ venta.getVendedor().getApellidos());
             System.out.println("\nPunto de venta: " +venta.getPuntoVenta().getNombre());
             System.out.println("\nFecha de venta: " +venta.getFechaVenta());
+            for (DetalleVenta detalle : venta.getDetallesVenta()) {
+                System.out.println("Vehículo vendido: "+ detalle.getVehiculo().getNumeroBastidor());
+            }
             System.out.println("\nMedio de pago: " +venta.getMedioPago());
             System.out.println("\nModalidad de pago: " +venta.getModalidadPago());
             System.out.println("Total de la venta: $" + venta.calcularTotal());
